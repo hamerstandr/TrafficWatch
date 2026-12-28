@@ -36,5 +36,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: H-Suite-Windows-x64
-          path: installer/H-Suite-Setup.exe
+          path: installer/
           if-no-files-found: error

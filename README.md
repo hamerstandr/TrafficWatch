@@ -2,6 +2,8 @@
 
 [راهنمای فارسی نصب، کنترل، پخش روی گوشی و به‌روزرسانی](HSuite/README.md) · [Windows installer builds](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml)
 
+Version 1.1 adds H.Drop, H.Gallery, H.Clipboard, H.Remote and H.Storage. See [pairing and signing](HSuite/README.md) for private HTTPS setup, transfer limits and the test certificate.
+
 H.Center launches the four desktop applications plus H.Focus and H.Notes. The H Suite settings tab controls music and resumable downloads, shows attributed session bytes and switches the shared glass palette. Enable Local companion status only if you trust other processes on your Windows account.
 
 Windows network usage monitor with a WPF desktop interface.

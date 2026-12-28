@@ -115,8 +115,11 @@ public static class Program
                     using var response=JsonDocument.Parse(await client.GetStringAsync("https://api.github.com/repos/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml/runs?branch=master&event=push&status=success&per_page=1"));
                     long run=response.RootElement.GetProperty("workflow_runs")[0].GetProperty("id").GetInt64();
                     if(run<=long.Parse(File.ReadAllText(Path.Combine(root,"build.txt")))){status.Text="نسخه به‌روز است";return;}
-                    if(MessageBox.Show("Open the newer Windows installer in GitHub Actions?","H Suite",MessageBoxButton.YesNo)==MessageBoxResult.Yes)
-                        Process.Start(new ProcessStartInfo("https://github.com/hamerstandr/TrafficWatch/actions/runs/"+run){UseShellExecute=true});
+                    if(MessageBox.Show("دریافت بسته از گیت‌هاب و نصب خودکار پس از بررسی امضا؟ ابتدا برنامه‌های مجموعه را ببندید.","H Suite",MessageBoxButton.YesNo)==MessageBoxResult.Yes){
+                        status.Text="در انتظار دریافت بسته در مرورگر…";
+                        await Updater.Apply(client,run);
+                        app.Shutdown();
+                    }
                 }catch(Exception e){status.Text=e.Message;}
             }
             Add("بررسی به‌روزرسانی مجموعه",Update);
