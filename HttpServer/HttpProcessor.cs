@@ -35,11 +35,18 @@ namespace HttpServer
         #endregion
 
         #region Public Methods
+        public Func<HttpRequest,bool> Allow {get;set;}
         public void HandleClient(TcpClient tcpClient)
         {
                 Stream inputStream = GetInputStream(tcpClient);
                 Stream outputStream = GetOutputStream(tcpClient);
                 HttpRequest request = GetRequest(inputStream, outputStream);
+                if (Allow != null && !Allow(request))
+                {
+                    Write(outputStream,"HTTP/1.0 401 Unauthorized\r\nCache-Control: no-store\r\nContent-Length: 0\r\n\r\n");
+                    outputStream.Flush();
+                    return;
+                }
 
                 // route and handle the request...
                 HttpResponse response = RouteRequest(inputStream, outputStream, request);      

@@ -43,6 +43,7 @@ namespace TrafficWatch
             Network();
             LoadAddonsList();
             LoadDashboardSettings();
+            loadingSettings=false;
             LoadServerInfo();
             UpdateActiveAddonsTab();
             App.Pin(this);
@@ -77,13 +78,15 @@ namespace TrafficWatch
             }
         }
 
+        private bool loadingSettings = true;
         private void LoadDashboardSettings()
         {
             chkWebServerEnabled.IsChecked = Properties.Settings.Default.WebServerEnabled;
             txtPort.Text = Properties.Settings.Default.HttpPort.ToString();
             chkSecurityEnabled.IsChecked = Properties.Settings.Default.SecurityEnabled;
             txtSecurityToken.Text = Properties.Settings.Default.SecurityToken;
-            txtAllowedIPs.Text = Properties.Settings.Default.AllowedIPs;
+            txtAllowedIPs.Text = "127.0.0.1";
+            txtAllowedIPs.IsReadOnly = true;
             
             UpdateAccessInfo();
         }
@@ -679,6 +682,7 @@ namespace TrafficWatch
         
         private void chkWebServerEnabled_Checked(object sender, RoutedEventArgs e)
         {
+            if(loadingSettings)return;
             Properties.Settings.Default.WebServerEnabled = true;
             Properties.Settings.Default.Save();
             UpdateAccessInfo();
@@ -690,6 +694,7 @@ namespace TrafficWatch
         
         private void chkWebServerEnabled_Unchecked(object sender, RoutedEventArgs e)
         {
+            if(loadingSettings)return;
             Properties.Settings.Default.WebServerEnabled = false;
             Properties.Settings.Default.Save();
             UpdateAccessInfo();
@@ -730,6 +735,7 @@ namespace TrafficWatch
         
         private void chkSecurityEnabled_Checked(object sender, RoutedEventArgs e)
         {
+            if(loadingSettings)return;
             Properties.Settings.Default.SecurityEnabled = true;
             Properties.Settings.Default.Save();
             UpdateAccessInfo();
@@ -737,6 +743,7 @@ namespace TrafficWatch
         
         private void chkSecurityEnabled_Unchecked(object sender, RoutedEventArgs e)
         {
+            if(loadingSettings)return;
             Properties.Settings.Default.SecurityEnabled = false;
             Properties.Settings.Default.Save();
             UpdateAccessInfo();
@@ -745,9 +752,7 @@ namespace TrafficWatch
         private void btnGenerateToken_Click(object sender, RoutedEventArgs e)
         {
             // تولید توکن امنیتی تصادفی
-            var random = new Random();
-            var tokenBytes = new byte[32];
-            random.NextBytes(tokenBytes);
+            var tokenBytes = System.Security.Cryptography.RandomNumberGenerator.GetBytes(32);
             var token = Convert.ToBase64String(tokenBytes).Replace("+", "-").Replace("/", "_").Substring(0, 32);
             
             txtSecurityToken.Text = token;
@@ -791,7 +796,7 @@ namespace TrafficWatch
                 StopServer();
                 
                 // ایجاد و شروع سرور جدید
-                _server = new Server();
+                _server = App._Server = new Server();
                 _server.Start();
                 
                 MessageBox.Show("Web dashboard server restarted successfully!", "Success", MessageBoxButton.OK, MessageBoxImage.Information);
@@ -812,6 +817,7 @@ namespace TrafficWatch
                 if (_server != null)
                 {
                     _server.Abort();
+                    if (App._Server == _server) App._Server=null;
                     _server = null;
                 }
                 

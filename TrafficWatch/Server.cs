@@ -167,9 +167,17 @@ namespace TrafficWatch
                 }
             };
 
-           httpServer = new HttpServer.HttpServer(TrafficWatch.Properties.Settings.Default.HttpPort, route_config);
+           httpServer = new HttpServer.HttpServer(TrafficWatch.Properties.Settings.Default.HttpPort, route_config, request =>
+           {
+               var settings=TrafficWatch.Properties.Settings.Default;
+               if(!settings.SecurityEnabled) return true;
+               if(string.IsNullOrWhiteSpace(settings.SecurityToken) || !request.Headers.TryGetValue("Authorization", out var value)) return false;
+               return System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                   System.Text.Encoding.UTF8.GetBytes("Bearer "+settings.SecurityToken),
+                   System.Text.Encoding.UTF8.GetBytes(value));
+           });
 
-            Thread = new Thread(new ThreadStart(httpServer.Listen));
+            Thread = new Thread(new ThreadStart(httpServer.Listen)) { IsBackground = true };
             //Thread.Start();
         }
         public void Start()

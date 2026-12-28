@@ -1,4 +1,8 @@
-# TrafficWatch
+# H Suite · TrafficWatch
+
+[راهنمای فارسی نصب، کنترل، پخش روی گوشی و به‌روزرسانی](HSuite/README.md) · [Windows installer builds](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml)
+
+H.Center launches the four desktop applications plus H.Focus and H.Notes. The H Suite settings tab controls music and resumable downloads, shows attributed session bytes and switches the shared glass palette. Enable Local companion status only if you trust other processes on your Windows account.
 
 Windows network usage monitor with a WPF desktop interface.
 
@@ -12,7 +16,7 @@ Windows network usage monitor with a WPF desktop interface.
 | [DownloadManagerH](https://github.com/hamerstandr/DownloadManagerH) | Total download list size |
 | [ToDoHWork2](https://github.com/hamerstandr/ToDoHWork2) | Open notebook count |
 
-Build the latest sources and run the apps as the same Windows user. In **Settings → Dashboard Server**, check **Local companion status**. Look below the switch or hover over the monitor. Samples refresh every five seconds and expire after 16 seconds. Uncheck to stop sharing. Windows integration testing is pending.
+Build the latest sources and run the apps as the same Windows user. In **Settings → Dashboard Server**, check **Local companion status**. Look below the switch or hover over the monitor. Samples refresh every five seconds and expire after 16 seconds. Uncheck to stop sharing. Windows CI checks the libraries. End-to-end testing with a physical adapter and phone is pending.
 
 Sharing defaults to off. The switch stores a DWORD in `HKCU\Software\TrafficWatch\CompanionStatus`. The current-user pipe `TrafficWatchPluginPipe` accepts a newline-delimited JSON request such as `{"method":"status","parameters":{"id":"music-player","value":42}}`. Only the app ID and number are reported. This does not authenticate individual processes within the same account. Do not rely on these values for access control. The separate DownloadManagerH plugin channel is now `DownloadManagerHPluginPipe`. Update external clients accordingly.
 

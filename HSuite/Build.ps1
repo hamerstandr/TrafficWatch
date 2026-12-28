@@ -29,3 +29,14 @@ foreach ($path in 'Center\H.Center.exe','Traffic\TrafficWatch.exe','Player\Music
  if (!(Test-Path "$dir\$path")) {throw "Missing $path"}
 }
 Get-FileHash installer/H-Suite-Setup.exe | Format-List
+
+foreach($entry in 'home','focus','notes') {
+  $app=Start-Process "$dir\Center\H.Center.exe" -ArgumentList $entry -PassThru
+  try {
+    if (!$app.WaitForInputIdle(15000)) {throw "Startup timeout: $entry"}
+    Start-Sleep -Seconds 1
+    $app.Refresh()
+    if ($app.HasExited -or !$app.MainWindowHandle.ToInt64()) { throw "No window for $entry" }
+    Write-Output "Window opened: $($app.MainWindowTitle)"
+  } finally { if(!$app.HasExited){$app.CloseMainWindow() | Out-Null} }
+}

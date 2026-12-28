@@ -28,10 +28,10 @@ namespace HttpServer
         private static readonly ILog log = LogManager.GetLogger(typeof(HttpServer));
 
         #region Public Methods
-        public HttpServer(int port, List<Route> routes)
+        public HttpServer(int port, List<Route> routes, Func<HttpRequest,bool> allow = null)
         {
             this.Port = port;
-            this.Processor = new HttpProcessor();
+            this.Processor = new HttpProcessor { Allow = allow };
 
             foreach (var route in routes)
             {

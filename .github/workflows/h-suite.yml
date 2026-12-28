@@ -16,19 +16,19 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: hamerstandr/music-player-H
-          ref: 4538527dbcc1b414c0b4497378fd4a61322a39d0
+          ref: 20add64a0950e1d1d83c4a615f3dcd785389af4b
           path: companions/player
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: hamerstandr/DownloadManagerH
-          ref: 007f5a342e59f67e7e1f1781b631b22e5f07fdd6
+          ref: 295bfe9c63f93f3bfa550d911f77d97e5507f895
           path: companions/downloads
           persist-credentials: false
       - uses: actions/checkout@v6
         with:
           repository: hamerstandr/ToDoHWork2
-          ref: 19b9e544f6200fa71a2ba2bd5522e30c58e099f4
+          ref: 7d050e277e83b799bb6d9011c805909f86de4689
           path: companions/tasks
           persist-credentials: false
       - run: ./HSuite/Build.ps1
