@@ -22,7 +22,7 @@ namespace TrafficWatch.Services.Detail
             try
             {
                 Packet p = Packet.ParsePacket(rawCapture.LinkLayerType, rawCapture.Data);
-                IpPacket ipPacket = (IpPacket)p.Extract(typeof(IpPacket));
+                var ipPacket = p.Extract<IPv4Packet>();
                 if (ipPacket != null)
                 {
                     len = ipPacket.PayloadLength;
@@ -32,19 +32,19 @@ namespace TrafficWatch.Services.Detail
                     if (sourceAddress.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork
                         && destinationAddress.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
                     {
-                        IPProtocolType type = ipPacket.NextHeader;
-                        if (type == IPProtocolType.TCP)
+                        int type = (int)ipPacket.Protocol;
+                        if (type == 6)
                         {
-                            TcpPacket tcpPacket = (TcpPacket)ipPacket.Extract(typeof(TcpPacket));
+                            TcpPacket tcpPacket = ipPacket.Extract<TcpPacket>();
                             if (tcpPacket != null)
                             {
                                 protocol = TCPUDP.TCP;
                                 return new PacketAddress(sourceAddress, tcpPacket.SourcePort, destinationAddress, tcpPacket.DestinationPort);
                             }
                         }
-                        else if (type == IPProtocolType.UDP)
+                        else if (type == 17)
                         {
-                            UdpPacket udpPacket = (UdpPacket)ipPacket.Extract(typeof(UdpPacket));
+                            UdpPacket udpPacket = ipPacket.Extract<UdpPacket>();
                             if (udpPacket != null)
                             {
                                 protocol = TCPUDP.UDP;

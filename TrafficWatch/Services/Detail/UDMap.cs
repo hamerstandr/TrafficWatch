@@ -69,6 +69,8 @@ namespace TrafficWatch.Services.Detail
                     {
                         i.sum = i.downLen + i.upLen;
                     }
+                    foreach (var entry in values)
+                        statistic.All.Add(new UDOneItem(entry.processId,entry.upLen,entry.downLen));
                     values.Sort();
                     HashSet<int> processes = new HashSet<int>();
                     int k = 0;
@@ -258,6 +260,7 @@ namespace TrafficWatch.Services.Detail
         /// <summary>
         /// The detail of each process.
         /// </summary>
+        public List<UDOneItem> All = new();
         public List<UDOneItem> items = new List<UDOneItem>();
     }
 

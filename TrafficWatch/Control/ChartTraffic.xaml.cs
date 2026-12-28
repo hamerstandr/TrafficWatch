@@ -141,8 +141,8 @@ namespace TrafficWatch.Control
             if (width <= 0 || height <= 0) return;
 
             // Calculate Y scale
-            double yMin = MinValue.IsNaN() ? 0 : MinValue;
-            double yMax = MaxValue.IsNaN() ? GetMaxValue() : MaxValue;
+            double yMin = double.IsNaN(MinValue) ? 0 : MinValue;
+            double yMax = double.IsNaN(MaxValue) ? GetMaxValue() : MaxValue;
             if (yMax <= yMin) yMax = yMin + 1;
 
             int pointCount = Math.Max(_downloadValues.Count, _uploadValues.Count);

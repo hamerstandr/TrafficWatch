@@ -24,8 +24,12 @@ namespace TrafficWatch
         public WindowSetting()
         {
             InitializeComponent();
+            H.UI.Glass.Attach(this,true);
+            Violet.IsChecked=H.Core.Bus.Violet;
+            UsageTable.ItemsSource=(System.Collections.IEnumerable)Usage.Snapshot();
             ShareCompanionStatus.IsChecked = Services.PluginSystem.NamedPipePluginServer.Enabled;
             var refresh = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+            refresh.Tick += (_,_)=> { if (UsageTable.IsVisible) UsageTable.ItemsSource=(System.Collections.IEnumerable)Usage.Snapshot(); };
             refresh.Tick += (_, _) => LiveCompanions.Text = ((App)Application.Current).CompanionSummary;
             Loaded += (_, _) => refresh.Start();
             Unloaded += (_, _) => refresh.Stop();
@@ -48,6 +52,17 @@ namespace TrafficWatch
         /// <summary>
         /// بارگذاری تنظیمات داشبورد از Settings
         /// </summary>
+        private void PickGlass(object sender,RoutedEventArgs e) => H.Core.Bus.SetViolet(Violet.IsChecked==true);
+        private async void SuiteCommand(object sender,RoutedEventArgs e)
+        {
+            var button=(Button)sender;
+            button.IsEnabled=false;
+            try {
+                var command=(H.Core.ActionCode)byte.Parse((string)button.Tag);
+                ResultLabel.Text=await H.Core.Bus.Send(command) ? "Command accepted" : "Check sharing, running apps and eligible items.";
+            } catch(Exception ex) { ResultLabel.Text=ex.Message; }
+            finally { button.IsEnabled=true; }
+        }
         private void ToggleCompanionStatus(object sender, RoutedEventArgs e)
         {
             try

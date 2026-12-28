@@ -26,6 +26,7 @@ namespace TrafficWatch
             _History = new History();
             udMap = new UDMap();
             portProcessMap = PortProcessMap.GetInstance();
+            portProcessMap.RegisterCustomer(this);
             timer = new System.Timers.Timer
             {
                 Interval = 1000,
@@ -71,7 +72,7 @@ namespace TrafficWatch
             _pluginServer.Start();
             
             _Server = new Server();
-            if (Properties.Settings.Default.WebServerEnabled)
+            if (TrafficWatch.Properties.Settings.Default.WebServerEnabled)
             {
                 _Server.Start();
             }
@@ -135,6 +136,7 @@ namespace TrafficWatch
             try
             {
             UDStatistic statistics = udMap.NextStatistic(10, portProcessMap);
+            Usage.Add(statistics.All);
             await Dispatcher.InvokeAsync(new Action(() =>
             {
                 mainWindow.NewData(statistics);
@@ -199,6 +201,7 @@ namespace TrafficWatch
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
             SystemParameters.StaticPropertyChanged -= SystemParameters_StaticPropertyChanged;
             PopWindow.Me.RegisterAppBar(false);
+            portProcessMap.UnRegisterCustomer(this);
             timer.Stop();
             _pluginServer?.Stop();
             _Server?.Abort();

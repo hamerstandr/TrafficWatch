@@ -64,11 +64,11 @@ namespace TrafficWatch.Resources.Languages
                     // Set flow direction for RTL languages
                     if (languageCode == "fa" || languageCode == "ar")
                     {
-                        app.FlowDirection = FlowDirection.RightToLeft;
+                        foreach (System.Windows.Window w in app.Windows) w.FlowDirection = FlowDirection.RightToLeft;
                     }
                     else
                     {
-                        app.FlowDirection = FlowDirection.LeftToRight;
+                        foreach (System.Windows.Window w in app.Windows) w.FlowDirection = FlowDirection.LeftToRight;
                     }
 
                     _currentLanguage = dict;

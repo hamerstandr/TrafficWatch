@@ -16,6 +16,8 @@ namespace TrafficWatch.Control
 {
     public class TrayIcon
     {
+        [System.Runtime.InteropServices.DllImport("user32.dll")]
+        private static extern bool SetForegroundWindow(System.IntPtr hwnd);
         private readonly System.Windows.Forms.NotifyIcon _trayIcon;
         public static TrayIcon Me;
         public static Version version = Assembly.GetEntryAssembly().GetName().Version;
@@ -145,7 +147,7 @@ namespace TrafficWatch.Control
         private void ContextMenu_Opened(object sender, RoutedEventArgs e)
         {
             var cm = (ContextMenu)sender;
-            User32.SetForegroundWindow(((HwndSource)HwndSource.FromVisual(cm)).Handle);
+            SetForegroundWindow(((HwndSource)HwndSource.FromVisual(cm)).Handle);
             cm.Focus();
             cm.StaysOpen = false;
             ((Popup)cm.Parent).PopupAnimation = PopupAnimation.None;
