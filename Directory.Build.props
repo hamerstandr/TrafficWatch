@@ -1,0 +1,1 @@
+<Project><PropertyGroup Condition="Exists('$(MSBuildProjectDirectory)/Properties/AssemblyInfo.cs')"><GenerateAssemblyInfo>false</GenerateAssemblyInfo></PropertyGroup></Project>
