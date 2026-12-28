@@ -13,8 +13,27 @@ jobs:
       - run: dotnet build TrafficWatch/TrafficWatch.csproj -c Release
       - if: hashFiles('HSuite/Test.ps1') != ''
         run: ./HSuite/Test.ps1
-      - run: dotnet publish TrafficWatch/TrafficWatch.csproj -c Release -o package
+      - uses: actions/checkout@v6
+        with:
+          repository: hamerstandr/music-player-H
+          ref: 4538527dbcc1b414c0b4497378fd4a61322a39d0
+          path: companions/player
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: hamerstandr/DownloadManagerH
+          ref: 007f5a342e59f67e7e1f1781b631b22e5f07fdd6
+          path: companions/downloads
+          persist-credentials: false
+      - uses: actions/checkout@v6
+        with:
+          repository: hamerstandr/ToDoHWork2
+          ref: 19b9e544f6200fa71a2ba2bd5522e30c58e099f4
+          path: companions/tasks
+          persist-credentials: false
+      - run: ./HSuite/Build.ps1
       - uses: actions/upload-artifact@v4
         with:
-          name: TrafficWatch-Windows
-          path: package/
+          name: H-Suite-Windows-x64
+          path: installer/H-Suite-Setup.exe
+          if-no-files-found: error
