@@ -185,7 +185,7 @@ namespace TrafficWatch
         public void Abort()
         {
             httpServer?.Stop();
-            Thread?.Abort();
+            // Stop() releases AcceptTcpClient without aborting the thread.
         }
 
         [Obsolete]

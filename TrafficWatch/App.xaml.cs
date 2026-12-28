@@ -43,6 +43,7 @@ namespace TrafficWatch
         private readonly System.Timers.Timer timer;
         private View.WelcomeWindow welcomeWindow;
         private NamedPipePluginServer _pluginServer;
+        internal string CompanionSummary => _pluginServer?.Summary() ?? "TrafficWatch";
         
         private void Application_Startup(object sender, StartupEventArgs e)
         {
@@ -127,12 +128,17 @@ namespace TrafficWatch
         //    }
         //    //(VirtualDesktop.IsPinnedApplication(appId) ? VirtualDesktop.UnpinApplication : (Action<string>)VirtualDesktop.PinApplication)(appId);
         //}
-        private void Timer_Elapsed(object sender, ElapsedEventArgs e)
+        private int pendingTick;
+        private async void Timer_Elapsed(object sender, ElapsedEventArgs e)
         {
+            if (Interlocked.Exchange(ref pendingTick, 1) != 0) return;
+            try
+            {
             UDStatistic statistics = udMap.NextStatistic(10, portProcessMap);
-            Dispatcher.Invoke(new Action(() =>
+            await Dispatcher.InvokeAsync(new Action(() =>
             {
                 mainWindow.NewData(statistics);
+                mainWindow.ToolTip = _pluginServer?.Summary();
                 
                 _History.Add(statistics, DateTime.Now);
                 if (index == 300)//5 minet
@@ -142,6 +148,9 @@ namespace TrafficWatch
                 }
                 index++;
             }));
+            }
+            catch (Exception ex) { Debug.WriteLine(ex.GetType().Name); }
+            finally { Interlocked.Exchange(ref pendingTick, 0); }
         }
         public static bool IsWindows8orhigher()
         {
@@ -190,7 +199,9 @@ namespace TrafficWatch
             Microsoft.Win32.SystemEvents.DisplaySettingsChanged -= SystemEvents_DisplaySettingsChanged;
             SystemParameters.StaticPropertyChanged -= SystemParameters_StaticPropertyChanged;
             PopWindow.Me.RegisterAppBar(false);
-            //timer.Enabled = false;
+            timer.Stop();
+            _pluginServer?.Stop();
+            _Server?.Abort();
             PopWindow.Me.Disposenotification();
             FreeMutex();
             Shutdown();

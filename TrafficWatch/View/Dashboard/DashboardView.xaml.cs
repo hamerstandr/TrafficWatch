@@ -22,10 +22,10 @@ namespace TrafficWatch.View.Dashboard
             _addonViews = new Dictionary<string, UserControl>();
             
             // ثبت رویداد تغییر وضعیت افزونه‌ها
-            _addonService.OnAddonStateChanged += AddonService_OnAddonStateChanged;
+            Loaded += (_, _) => { _addonService.OnAddonStateChanged += AddonService_OnAddonStateChanged; LoadAddonTabs(); };
+            Unloaded += (_, _) => _addonService.OnAddonStateChanged -= AddonService_OnAddonStateChanged;
             
             // بارگذاری اولیه تب‌ها
-            LoadAddonTabs();
         }
 
         /// <summary>
@@ -36,6 +36,7 @@ namespace TrafficWatch.View.Dashboard
             // پاک کردن تب‌های قبلی (به جز تب اول)
             while (AddonTabControl.Items.Count > 1)
             {
+                if (AddonTabControl.Items[AddonTabControl.Items.Count - 1] is TabItem old) old.Content = null;
                 AddonTabControl.Items.RemoveAt(AddonTabControl.Items.Count - 1);
             }
 

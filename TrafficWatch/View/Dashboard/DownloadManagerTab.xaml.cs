@@ -33,7 +33,8 @@ namespace TrafficWatch.View.Dashboard
                 Interval = TimeSpan.FromSeconds(GetRefreshInterval())
             };
             _refreshTimer.Tick += RefreshTimer_Tick;
-            _refreshTimer.Start();
+            Loaded += (_, _) => _refreshTimer.Start();
+            Unloaded += (_, _) => _refreshTimer.Stop();
             
             // بروزرسانی اولیه
             RefreshData();
@@ -44,10 +45,11 @@ namespace TrafficWatch.View.Dashboard
             if (_addonInfo.IsEnabled && _addonInfo.IsInstalled)
             {
                 _downloadService.SetEnabled(true);
-                var apiEndpoint = Dashboard.Services.Dashboard.DashboardAddonService.Instance.GetAddonApiEndpoint(_addonInfo.Id);
+                var apiEndpoint = global::TrafficWatch.Services.Dashboard.DashboardAddonService.Instance.GetAddonApiEndpoint(_addonInfo.Id);
                 if (!string.IsNullOrEmpty(apiEndpoint))
                 {
-                    _downloadService.SetApiEndpoint(apiEndpoint);
+                    try { _downloadService.SetApiEndpoint(apiEndpoint); }
+                    catch (ArgumentException) { _downloadService.SetEnabled(false); }
                 }
             }
             else
@@ -60,14 +62,18 @@ namespace TrafficWatch.View.Dashboard
         {
             if (_addonInfo.Settings != null && _addonInfo.Settings.ContainsKey("RefreshInterval"))
             {
-                return Convert.ToInt32(_addonInfo.Settings["RefreshInterval"]);
+                if (int.TryParse(_addonInfo.Settings["RefreshInterval"]?.ToString(), out int seconds))
+                    return Math.Clamp(seconds, 2, 3600);
             }
             return 5; // پیش‌فرض 5 ثانیه
         }
 
+        private bool refreshing;
         private async void RefreshTimer_Tick(object sender, EventArgs e)
         {
-            await RefreshData();
+            if (refreshing) return;
+            refreshing = true;
+            try { await RefreshData(); } finally { refreshing = false; }
         }
 
         private async System.Threading.Tasks.Task RefreshData()

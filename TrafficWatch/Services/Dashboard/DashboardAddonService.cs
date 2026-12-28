@@ -323,7 +323,7 @@ namespace TrafficWatch.Services.Dashboard
         /// <summary>
         /// متد فراخوانی رویداد دریافت داده از افزونه‌ها
         /// </summary>
-        public void OnDataReceived(string addonId, string data)
+        public void PublishData(string addonId, string data)
         {
             OnDataReceived?.Invoke(this, new AddonDataReceivedEventArgs(addonId, data));
         }

@@ -362,6 +362,14 @@
                                    Margin="0,0,0,15"/>
                         
                         <!-- فعال/غیرفعال کردن سرور -->
+                        <Border Background="#2361CFC8" CornerRadius="14" Padding="14" BorderBrush="#66FFFFFF" BorderThickness="1" Margin="0,0,0,12">
+                            <StackPanel>
+                                <CheckBox x:Name="ShareCompanionStatus" Content="Local companion status" Click="ToggleCompanionStatus" Foreground="{DynamicResource WindowForeground}"/>
+                                <TextBlock Text="Music Player H · progress %   /   DownloadManagerH · list size   /   ToDoHWork2 · notebook count"
+                                           TextWrapping="Wrap" Margin="0,6" Foreground="{DynamicResource WindowForeground}"/>
+                                <TextBlock x:Name="LiveCompanions" FontWeight="SemiBold" Foreground="{DynamicResource WindowForeground}"/>
+                            </StackPanel>
+                        </Border>
                         <CheckBox x:Name="chkWebServerEnabled" 
                                   Content="Enable Web Dashboard Server" 
                                   Foreground="{DynamicResource WindowForeground}"

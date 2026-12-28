@@ -44,11 +44,11 @@ namespace HttpServer
                 // route and handle the request...
                 HttpResponse response = RouteRequest(inputStream, outputStream, request);      
           
-                Console.WriteLine("{0} {1}",response.StatusCode,request.Url);
+                
                 // build a default response for errors
                 if (response.Content == null) {
                     if (response.StatusCode != "200") {
-                        response.ContentAsUTF8 = string.Format("{0} {1} <p> {2}", response.StatusCode, request.Url, response.ReasonPhrase);
+                        response.ContentAsUTF8 = string.Format("{0} {1} <p> {2}", response.StatusCode, System.Net.WebUtility.HtmlEncode(request.Url), response.ReasonPhrase);
                     }
                 }
 
@@ -98,22 +98,15 @@ namespace HttpServer
 
         private static string Readline(Stream stream)
         {
-            int next_char;
-            string data = "";
-            try
+            var line = new StringBuilder();
+            for (int i = 0; i < 8192; i++)
             {
-                while (true)
-                {
-                    next_char = stream.ReadByte();
-                    if (next_char == '\n') { break; }
-                    if (next_char == '\r') { continue; }
-                    if (next_char == -1) { Thread.Sleep(1); continue; };
-                    data += Convert.ToChar(next_char);
-                }
+                int c = stream.ReadByte();
+                if (c < 0) throw new EndOfStreamException();
+                if (c == '\n') return line.ToString().TrimEnd('\r');
+                line.Append((char)c);
             }
-            catch { }
-            
-            return data;
+            throw new InvalidDataException("Header line too long");
         }
 
         private static void Write(Stream stream, string text)
@@ -187,7 +180,7 @@ namespace HttpServer
             string protocolVersion = tokens[2];
 
             //Read Headers
-            Dictionary<string, string> headers = new Dictionary<string, string>();
+            Dictionary<string, string> headers = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             string line;
             while ((line = Readline(inputStream)) != null)
             {
@@ -209,21 +202,25 @@ namespace HttpServer
                 }
 
                 string value = line.Substring(pos, line.Length - pos);
+                if (headers.Count >= 64) throw new InvalidDataException();
                 headers.Add(name, value);
             }
 
+            if (headers.TryGetValue("Host", out var host) &&
+                !Regex.IsMatch(host, @"^(localhost|127\.0\.0\.1)(:[0-9]{1,5})?$", RegexOptions.IgnoreCase))
+                throw new InvalidDataException("Local dashboard only");
             string content = null;
             if (headers.ContainsKey("Content-Length"))
             {
                 int totalBytes = Convert.ToInt32(headers["Content-Length"]);
+                if (totalBytes < 0 || totalBytes > 1048576) throw new InvalidDataException();
                 int bytesLeft = totalBytes;
                 byte[] bytes = new byte[totalBytes];
                
                 while(bytesLeft > 0)
                 {
-                    byte[] buffer = new byte[bytesLeft > 1024? 1024 : bytesLeft];
-                    int n = inputStream.Read(buffer, 0, buffer.Length);
-                    buffer.CopyTo(bytes, totalBytes - bytesLeft);
+                    int n = inputStream.Read(bytes, totalBytes - bytesLeft, bytesLeft);
+                    if (n == 0) throw new EndOfStreamException();
 
                     bytesLeft -= n;
                 }

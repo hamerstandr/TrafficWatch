@@ -30,7 +30,8 @@ namespace TrafficWatch.View.Dashboard
                 Interval = TimeSpan.FromSeconds(GetRefreshInterval())
             };
             _refreshTimer.Tick += RefreshTimer_Tick;
-            _refreshTimer.Start();
+            Loaded += (_, _) => _refreshTimer.Start();
+            Unloaded += (_, _) => _refreshTimer.Stop();
             
             // بروزرسانی اولیه
             RefreshData();
@@ -53,7 +54,8 @@ namespace TrafficWatch.View.Dashboard
         {
             if (_addonInfo.Settings != null && _addonInfo.Settings.ContainsKey("RefreshInterval"))
             {
-                return Convert.ToInt32(_addonInfo.Settings["RefreshInterval"]);
+                if (int.TryParse(_addonInfo.Settings["RefreshInterval"]?.ToString(), out int seconds))
+                    return Math.Clamp(seconds, 2, 3600);
             }
             return 2; // پیش‌فرض 2 ثانیه
         }

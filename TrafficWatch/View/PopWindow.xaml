@@ -266,6 +266,15 @@
                 <RowDefinition x:Name="R2" Height="auto"/>
 
             </Grid.RowDefinitions>
+            <Border Grid.RowSpan="3" IsHitTestVisible="False" CornerRadius="16" BorderThickness="1" BorderBrush="#65FFFFFF">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#3849D9CF" Offset="0"/>
+                        <GradientStop Color="#0BFFFFFF" Offset="0.48"/>
+                        <GradientStop Color="#288589FA" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
             <Grid Name="GBlur" Visibility="Hidden">
                 <Grid.Effect>
                     <BlurEffect Radius="5" KernelType="Gaussian"/>

@@ -21,7 +21,7 @@ namespace HttpServer
         private int Port;
         private TcpListener Listener;
         private HttpProcessor Processor;
-        private bool IsActive = true;
+        private volatile bool IsActive = true;
 
         #endregion
 
@@ -41,22 +41,40 @@ namespace HttpServer
 
         public void Listen()
         {
-            this.Listener = new TcpListener(IPAddress.Any, this.Port);
-            this.Listener.Start();
-            while (this.IsActive)
+            var listener = new TcpListener(IPAddress.Loopback, Port);
+            var slots = new SemaphoreSlim(16);
+            Listener = listener;
+            try
             {
-                TcpClient s = this.Listener.AcceptTcpClient();
-                Thread thread = new Thread(() =>
+                if (!IsActive) return;
+                listener.Start();
+                while (IsActive)
                 {
-                    this.Processor.HandleClient(s);
-                });
-                thread.Start();
-                Thread.Sleep(1);
+                    var socket = listener.AcceptTcpClient();
+                    if (!slots.Wait(0)) { socket.Close(); continue; }
+                    ThreadPool.QueueUserWorkItem(_ =>
+                    {
+                        try
+                        {
+                            using (socket)
+                            {
+                                socket.ReceiveTimeout = socket.SendTimeout = 5000;
+                                Processor.HandleClient(socket);
+                            }
+                        }
+                        catch (Exception ex) { log.Warn(ex.GetType().Name); }
+                        finally { slots.Release(); }
+                    });
+                }
             }
+            catch (SocketException ex) { if (IsActive) log.Error(ex); }
+            catch (ObjectDisposedException) when (!IsActive) { }
+            finally { listener.Stop(); }
         }
         public void Stop()
         {
-            this.Listener.Stop();
+            IsActive = false;
+            Listener?.Stop();
         }
         #endregion
 

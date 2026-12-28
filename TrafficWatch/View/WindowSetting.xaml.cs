@@ -24,10 +24,16 @@ namespace TrafficWatch
         public WindowSetting()
         {
             InitializeComponent();
+            ShareCompanionStatus.IsChecked = Services.PluginSystem.NamedPipePluginServer.Enabled;
+            var refresh = new System.Windows.Threading.DispatcherTimer { Interval = TimeSpan.FromSeconds(2) };
+            refresh.Tick += (_, _) => LiveCompanions.Text = ((App)Application.Current).CompanionSummary;
+            Loaded += (_, _) => refresh.Start();
+            Unloaded += (_, _) => refresh.Stop();
             _addonService = DashboardAddonService.Instance;
             
             // ثبت هندلر رویداد تغییر وضعیت افزونه
             _addonService.OnAddonStateChanged += OnAddonStateChanged_Handler;
+            Closed += (_, _) => { refresh.Stop(); _addonService.OnAddonStateChanged -= OnAddonStateChanged_Handler; };
             
             Init();
             Network();
@@ -42,6 +48,20 @@ namespace TrafficWatch
         /// <summary>
         /// بارگذاری تنظیمات داشبورد از Settings
         /// </summary>
+        private void ToggleCompanionStatus(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                Microsoft.Win32.Registry.SetValue(@"HKEY_CURRENT_USER\Software\TrafficWatch",
+                    "CompanionStatus", ShareCompanionStatus.IsChecked == true ? 1 : 0);
+            }
+            catch (Exception ex)
+            {
+                ShareCompanionStatus.IsChecked = Services.PluginSystem.NamedPipePluginServer.Enabled;
+                MessageBox.Show(ex.Message);
+            }
+        }
+
         private void LoadDashboardSettings()
         {
             chkWebServerEnabled.IsChecked = Properties.Settings.Default.WebServerEnabled;
@@ -67,14 +87,12 @@ namespace TrafficWatch
             try
             {
                 int port = int.Parse(txtPort.Text);
-                string hostName = Dns.GetHostName();
-                string localIp = GetLocalIPAddress();
+
+                string localIp = "127.0.0.1";
                 
                 txtAccessInfo.Text = $"Server is running!\n\n" +
                                    $"Local Access: http://127.0.0.1:{port}/state/\n" +
-                                   $"Network Access: http://{localIp}:{port}/state/\n" +
-                                   $"Hostname: http://{hostName}:{port}/state/\n\n" +
-                                   $"Security: {(chkSecurityEnabled.IsChecked.HasValue && chkSecurityEnabled.IsChecked.Value ? "Enabled" : "Disabled")}";
+                                    "Local access only. No LAN listener.";
             }
             catch
             {
@@ -186,7 +204,7 @@ namespace TrafficWatch
             {
                 bool isServerEnabled = Properties.Settings.Default.WebServerEnabled;
                 int port = Properties.Settings.Default.HttpPort;
-                string localIp = GetLocalIPAddress();
+                string localIp = "127.0.0.1";
                 
                 if (isServerEnabled)
                 {

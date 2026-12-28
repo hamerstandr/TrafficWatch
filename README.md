@@ -4,6 +4,18 @@ Windows network usage monitor with a WPF desktop interface.
 
 [راهنمای فارسی](README.fa.md) · [Changelog](CHANGELOG.md)
 
+## Companion apps
+
+| Application | Local status |
+| --- | --- |
+| [Music Player H](https://github.com/hamerstandr/music-player-H) | Playback position (%) |
+| [DownloadManagerH](https://github.com/hamerstandr/DownloadManagerH) | Total download list size |
+| [ToDoHWork2](https://github.com/hamerstandr/ToDoHWork2) | Open notebook count |
+
+Build the latest sources and run the apps as the same Windows user. In **Settings → Dashboard Server**, check **Local companion status**. Look below the switch or hover over the monitor. Samples refresh every five seconds and expire after 16 seconds. Uncheck to stop sharing. Windows integration testing is pending.
+
+Sharing defaults to off. The switch stores a DWORD in `HKCU\Software\TrafficWatch\CompanionStatus`. The current-user pipe `TrafficWatchPluginPipe` accepts a newline-delimited JSON request such as `{"method":"status","parameters":{"id":"music-player","value":42}}`. Only the app ID and number are reported. This does not authenticate individual processes within the same account. Do not rely on these values for access control. The separate DownloadManagerH plugin channel is now `DownloadManagerHPluginPipe`. Update external clients accordingly.
+
 ## What it does
 
 - Displays live upload and download speeds, process-level network activity, and historical usage totals.
@@ -21,7 +33,7 @@ dotnet run --project .\TrafficWatch\TrafficWatch.csproj
 
 Open [TrafficWatch.sln](TrafficWatch.sln) in Visual Studio to inspect the full solution. Packet capture uses SharpPcap and PacketDotNet. A compatible capture driver, an active adapter and access to that adapter are necessary for capture. If speeds stay at zero, check the selected adapter and driver permissions before changing application settings.
 
-After launch, open the dashboard from the desktop app. Keep dashboard access on your own machine unless you deliberately configure and secure network access; usage statistics may be sensitive.
+After launch, open the dashboard from the desktop app. The web listener now binds only to 127.0.0.1. Previous LAN URLs no longer work.
 
 ## Repository map
 

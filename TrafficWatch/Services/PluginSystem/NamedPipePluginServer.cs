@@ -35,7 +35,8 @@ namespace TrafficWatch.Services.PluginSystem
             }
 
             _cancellationTokenSource = new CancellationTokenSource();
-            _serverTask = Task.Run(() => RunServerAsync(_cancellationTokenSource.Token));
+            var token = _cancellationTokenSource.Token;
+            _serverTask = Task.Run(() => RunServerAsync(token));
             
             System.Diagnostics.Debug.WriteLine($"Named Pipe server started. Pipe Name: {PipeName}");
         }
@@ -48,7 +49,7 @@ namespace TrafficWatch.Services.PluginSystem
             if (_cancellationTokenSource != null)
             {
                 _cancellationTokenSource.Cancel();
-                _serverTask?.Wait(TimeSpan.FromSeconds(5));
+                
                 _cancellationTokenSource.Dispose();
                 _cancellationTokenSource = null;
             }
@@ -68,13 +69,14 @@ namespace TrafficWatch.Services.PluginSystem
                     var pipeServer = new NamedPipeServerStream(
                         PipeName,
                         PipeDirection.InOut,
-                        NamedPipeServerStream.MaxAllowedServerInstances,
+                        12,
                         PipeTransmissionMode.Message,
-                        PipeOptions.Asynchronous
+                        PipeOptions.Asynchronous | PipeOptions.CurrentUserOnly
                     );
 
                     // انتظار برای اتصال کلاینت
-                    await pipeServer.WaitForConnectionAsync(cancellationToken);
+                    try { await pipeServer.WaitForConnectionAsync(cancellationToken).ConfigureAwait(false); }
+                    catch { pipeServer.Dispose(); throw; }
 
                     // پردازش اتصال در یک تسک جداگانه
                     _ = Task.Run(() => HandleClientAsync(pipeServer, cancellationToken));
@@ -86,7 +88,7 @@ namespace TrafficWatch.Services.PluginSystem
                 catch (Exception ex)
                 {
                     System.Diagnostics.Debug.WriteLine($"Error in Named Pipe server: {ex.Message}");
-                    await Task.Delay(1000, cancellationToken);
+                    await Task.Delay(1000, cancellationToken).ConfigureAwait(false);
                 }
             }
         }
@@ -100,20 +102,24 @@ namespace TrafficWatch.Services.PluginSystem
             {
                 using (pipeServer)
                 {
-                    var reader = new StreamReader(pipeServer, Encoding.UTF8);
-                    var writer = new StreamWriter(pipeServer, Encoding.UTF8) { AutoFlush = true };
-
-                    while (!cancellationToken.IsCancellationRequested && pipeServer.IsConnected)
+                    using var reader = new StreamReader(pipeServer, Encoding.UTF8, true, 1024, true);
+                    var buffer = new char[1];
+                    while (!cancellationToken.IsCancellationRequested)
                     {
-                        string line = await reader.ReadLineAsync();
-                        if (string.IsNullOrEmpty(line))
-                            break;
-
-                        // پردازش درخواست JSON
-                        var response = await ProcessRequestAsync(line);
-
-                        // ارسال پاسخ
-                        await writer.WriteLineAsync(JsonConvert.SerializeObject(response));
+                        using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+                        timeout.CancelAfter(TimeSpan.FromSeconds(45));
+                        var line = new StringBuilder();
+                        while (line.Length < 4096)
+                        {
+                            if (await reader.ReadAsync(buffer.AsMemory(), timeout.Token) == 0) return;
+                            if (buffer[0] == '\n') break;
+                            line.Append(buffer[0]);
+                        }
+                        if (line.Length >= 4096) return;
+                        var response = await ProcessRequestAsync(line.ToString());
+                        var bytes = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(response) + "\n");
+                        await pipeServer.WriteAsync(bytes.AsMemory(), timeout.Token);
+                        await Task.Delay(50, timeout.Token);
                     }
                 }
             }
@@ -130,10 +136,12 @@ namespace TrafficWatch.Services.PluginSystem
         {
             try
             {
-                var request = JsonConvert.DeserializeObject<PluginRequest>(requestJson);
+                var request = JsonConvert.DeserializeObject<PluginRequest>(requestJson, new JsonSerializerSettings { MaxDepth = 8, TypeNameHandling = TypeNameHandling.None });
                 
                 switch (request.Method?.ToLower())
                 {
+                    case "status":
+                        return RecordStatus(request);
                     case "register":
                         return await HandleRegisterAsync(request);
                     
@@ -164,74 +172,60 @@ namespace TrafficWatch.Services.PluginSystem
         /// <summary>
         /// ثبت نام افزونه جدید
         /// </summary>
-        private async Task<PluginResponse> HandleRegisterAsync(PluginRequest request)
+        private readonly System.Collections.Concurrent.ConcurrentDictionary<string, (long time, int value)> live = new();
+
+        internal static bool Enabled
         {
-            var addonInfo = request.Parameters?.ToObject<Models.Dashboard.AddonInfo>();
-            
-            if (addonInfo == null || string.IsNullOrEmpty(addonInfo.Id))
+            get
             {
-                return new PluginResponse
+                try { return Microsoft.Win32.Registry.GetValue(@"HKEY_CURRENT_USER\Software\TrafficWatch", "CompanionStatus", 0) is int v && v == 1; }
+                catch { return false; }
+            }
+        }
+
+        public string Summary()
+        {
+            if (!Enabled) { live.Clear(); return "TrafficWatch"; }
+            var sb = new StringBuilder("TrafficWatch");
+            foreach (var item in live)
+            {
+                if (Environment.TickCount64 - item.Value.time > 16000) continue;
+                string label = item.Key switch
                 {
-                    Success = false,
-                    Error = "Invalid addon information"
+                    "music-player" => "Music Player H · progress (%) ",
+                    "download-manager" => "DownloadManagerH · items ",
+                    _ => "ToDoHWork2 · notebooks "
                 };
+                sb.AppendLine().Append(label).Append(item.Value.value);
             }
+            return sb.ToString();
+        }
 
-            // بررسی اینکه آیا افزونه قبلاً ثبت شده است
-            var existingAddon = _addonService.GetAddonById(addonInfo.Id);
-            
-            if (existingAddon == null)
+        private PluginResponse RecordStatus(PluginRequest request)
+        {
+            var p = request.Parameters as Newtonsoft.Json.Linq.JObject;
+            var id = (string?)p?["id"];
+            int value = (int?)p?["value"] ?? -1;
+            if (id is not ("music-player" or "download-manager" or "todo") ||
+                value < 0 || value > (id == "music-player" ? 100 : 1000000))
+                return new PluginResponse { Success = false };
+            if (!Enabled)
+                return new PluginResponse { Success = false };
+            live[id] = (Environment.TickCount64, value);
+            return new PluginResponse { Success = true };
+        }
+
+        private Task<PluginResponse> HandleRegisterAsync(PluginRequest request)
+        {
+            // Registration cannot change persisted endpoints or override user preferences.
+            var p = request.Parameters as Newtonsoft.Json.Linq.JObject;
+            var id = (string?)(p?["Id"] ?? p?["id"]);
+            var addon = string.IsNullOrEmpty(id) ? null : _addonService.GetAddonById(id);
+            return Task.FromResult(new PluginResponse
             {
-                // افزودن افزونه جدید
-                addonInfo.IsInstalled = true;
-                addonInfo.IsEnabled = true;
-                
-                // استفاده از Reflection برای افزودن به لیست داخلی
-                var addonsField = typeof(Dashboard.DashboardAddonService).GetField("_addons", 
-                    System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
-                
-                if (addonsField != null)
-                {
-                    var addons = addonsField.GetValue(_addonService) as System.Collections.Generic.List<Models.Dashboard.AddonInfo>;
-                    if (addons != null)
-                    {
-                        addons.Add(addonInfo);
-                        
-                        // ذخیره تنظیمات
-                        _addonService.SaveAddons();
-                        
-                        // اطلاع‌رسانی تغییر وضعیت
-                        _addonService.OnAddonStateChanged?.Invoke(
-                            _addonService, 
-                            new Dashboard.AddonStateChangedEventArgs(addonInfo)
-                        );
-
-                        System.Diagnostics.Debug.WriteLine($"Addon registered: {addonInfo.Name} ({addonInfo.Id})");
-                    }
-                }
-            }
-            else
-            {
-                // بروزرسانی اطلاعات افزونه موجود
-                existingAddon.IsInstalled = true;
-                existingAddon.IsEnabled = true;
-                existingAddon.ApiPort = addonInfo.ApiPort;
-                existingAddon.ApiEndpoint = addonInfo.ApiEndpoint;
-                
-                _addonService.SaveAddons();
-                _addonService.OnAddonStateChanged?.Invoke(
-                    _addonService, 
-                    new Dashboard.AddonStateChangedEventArgs(existingAddon)
-                );
-
-                System.Diagnostics.Debug.WriteLine($"Addon updated: {existingAddon.Name} ({existingAddon.Id})");
-            }
-
-            return new PluginResponse
-            {
-                Success = true,
-                Data = new { Message = "Addon registered successfully", AddonId = addonInfo.Id }
-            };
+                Success = addon != null && addon.IsEnabled,
+                Data = new { AddonId = id }
+            });
         }
 
         /// <summary>
@@ -269,7 +263,7 @@ namespace TrafficWatch.Services.PluginSystem
         public string Method { get; set; }
         
         [JsonProperty("parameters")]
-        public dynamic Parameters { get; set; }
+        public Newtonsoft.Json.Linq.JObject Parameters { get; set; }
         
         [JsonProperty("id")]
         public string Id { get; set; } = Guid.NewGuid().ToString();
