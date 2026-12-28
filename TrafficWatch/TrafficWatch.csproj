@@ -106,4 +106,5 @@
 
 
 
+  <ItemGroup><ProjectReference Include="../HSuite/H.UI/H.UI.csproj" /></ItemGroup>
 </Project>

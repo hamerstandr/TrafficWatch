@@ -162,23 +162,23 @@ namespace TrafficWatch.Services.Detail
             if (!device.Started)
             {
                 device.OnPacketArrival += I_OnPacketArrival;
-                device.Open(DeviceMode.Normal);
+                device.Open(DeviceModes.None);
                 device.StartCapture();
             }
             else
             {
                 StopDevice(device);
                 device.OnPacketArrival += I_OnPacketArrival;
-                device.Open(DeviceMode.Normal);
+                device.Open(DeviceModes.None);
                 device.StartCapture();
             }
         }
 
-        private void I_OnPacketArrival(object sender, CaptureEventArgs e)
+        private void I_OnPacketArrival(object sender, PacketCapture e)
         {
             int len = 0;
             TCPUDP protocol = TCPUDP.TCP;
-            PacketAddress address = Tool.GetPacketAddressFromRowPacket(e.Packet, ref len, ref protocol);
+            PacketAddress address = Tool.GetPacketAddressFromRowPacket(e.GetPacket(), ref len, ref protocol);
             if (address != null && len != 0)
             {
                 PacketFlow packetFlow = networkStructure.GetPacketFlow(address);
