@@ -35,3 +35,7 @@ After launch, open the dashboard from the desktop app. Keep dashboard access on 
 | [Download Manager integration](TRAFFICWATCH_DOWNLOADMENGER_INTEGRATION.md) | Optional integration |
 
 Third-party libraries are subject to their own licenses. For a bug report, include the Windows version, capture driver and steps to reproduce, but omit personal traffic data and packet captures.
+
+## Checking startup behavior
+
+Startup is configured per Windows user. [Program.cs](TrafficWatch/Program.cs) handles the `StartUp` preference under `HKCU\SOFTWARE\TrafficWatch` and the sign-in entry under `HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Run`. If the setting appears to be ignored, check Startup Apps under the same Windows account and compare the executable path with the build you launched.
