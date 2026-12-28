@@ -22,6 +22,7 @@ namespace TrafficWatch
     {
         public App()
         {
+            H.UI.Glass.Install();
             InitializeComponent();
             _History = new History();
             udMap = new UDMap();

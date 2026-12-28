@@ -14,10 +14,14 @@ public static class Program
     static readonly string root = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory,".."));
     [STAThread] public static void Main(string[] args)
     {
+        if(args.Length==1 && args[0]=="--test-suite"){Smoke.Run().GetAwaiter().GetResult();return;}
         var app=new Application();
+        H.UI.Glass.Install(true);
         var mode=args.Length==0?"home":args[0];
+        if(mode=="storage"){app.Run(new Storage());return;}
+        if(mode is "drop" or "clipboard" or "gallery" or "remote"){app.Run(new LinkWindow(mode));return;}
         var panel=new StackPanel{Margin=new Thickness(25)};
-        var win=new Window{Title="H Suite",Content=new ScrollViewer{Content=panel},Width=460,Height=590,WindowStartupLocation=WindowStartupLocation.CenterScreen};
+        var win=new Window{Title="H Suite",Content=new ScrollViewer{Content=panel},Width=510,Height=705,WindowStartupLocation=WindowStartupLocation.CenterScreen};
         H.UI.Glass.Attach(win,true);
         TextBlock Text(string text,int size=16)
         {
@@ -28,6 +32,16 @@ public static class Program
         {
             var button=new Button{Content=name,Padding=new Thickness(14,9,14,9),Margin=new Thickness(2,4,2,4),
                 Background=new SolidColorBrush(Color.FromArgb(220,215,244,249)),FontSize=15};
+            var rim=new FrameworkElementFactory(typeof(Border));
+            rim.SetValue(Border.CornerRadiusProperty,new CornerRadius(14));
+            rim.SetValue(Border.PaddingProperty,new Thickness(14,10,14,10));
+            rim.SetValue(Border.BorderBrushProperty,Brushes.White);
+            rim.SetValue(Border.BorderThicknessProperty,new Thickness(0.7));
+            rim.SetValue(Border.BackgroundProperty,new TemplateBindingExtension(Button.BackgroundProperty));
+            rim.AppendChild(new FrameworkElementFactory(typeof(ContentPresenter)));
+            button.Template=new ControlTemplate(typeof(Button)){VisualTree=rim};
+            button.MouseEnter+=(_,_)=>button.Background=Brushes.White;
+            button.MouseLeave+=(_,_)=>button.Background=new SolidColorBrush(Color.FromArgb(220,215,244,249));
             button.Click+=(_,_)=>{try{action();}catch(Exception e){MessageBox.Show(e.Message);}};
             panel.Children.Add(button);return button;
         }
@@ -86,6 +100,12 @@ public static class Program
             Add("ToDoHWork2   •   کارها",()=>Launch(@"Tasks\ToDoHWork2.exe"));
             Add("H.Focus   •   تمرکز",()=>Launch(@"Center\H.Center.exe","focus"));
             Add("H.Notes   •   یادداشت",()=>Launch(@"Center\H.Center.exe","notes"));
+            Add("H.Storage   •   تحلیل فضای دیسک",()=>Launch(@"Center\H.Center.exe","storage"));
+            Text("MOBILE    •    جفت‌سازی خصوصی",13);
+            Add("H.Drop   •   تبادل فایل",()=>Launch(@"Center\H.Center.exe","drop"));
+            Add("H.Clipboard   •   اشتراک متن",()=>Launch(@"Center\H.Center.exe","clipboard"));
+            Add("H.Gallery   •   گالری تصاویر",()=>Launch(@"Center\H.Center.exe","gallery"));
+            Add("H.Remote   •   کنترل پخش و دانلود",()=>Launch(@"Center\H.Center.exe","remote"));
             Add("تغییر رنگ شیشه",()=>H.Core.Bus.SetViolet(!H.Core.Bus.Violet));
             var status=Text("به‌روزرسانی با تأیید شما",13);
             async void Update(){

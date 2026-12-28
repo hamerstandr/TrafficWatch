@@ -1,0 +1,18 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H Suite</title>
+<style>*{box-sizing:border-box}body{background:radial-gradient(ellipse at 10% 12%,#196466,transparent 55%),linear-gradient(125deg,#0d1930,#382950);min-height:100vh;color:white;margin:auto;max-width:760px;padding:22px;font:16px/1.8 Tahoma,sans-serif}main{background:#ffffff14;border:1px solid #ffffff47;border-radius:26px;padding:16px;backdrop-filter:blur(16px)}h1{font:600 25px system-ui}button,a,input,textarea{display:block;width:100%;margin:9px 0;padding:13px;border:0;border-radius:16px;background:#d3fbfa;color:#112541;font:inherit;overflow-wrap:anywhere}button{background:#68e0ce;cursor:pointer}button:disabled{opacity:.55}textarea{height:220px}img{width:100%;border-radius:18px}#msg{color:#92f2ed}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px}</style>
+<h1 dir="ltr">H Suite · <span id="title">Companion</span></h1><main><div id="msg" role="status">اتصال به رایانه…</div><div id="tools"></div><div id="cards"></div></main>
+<script>
+const $=id=>document.getElementById(id),info=s=>$('msg').textContent=s;
+let key=location.hash.slice(1);history.replaceState(null,'','/');
+function add(tag,label='',parent='tools'){let el=document.createElement(tag);el.textContent=label;$(parent).appendChild(el);return el}
+async function post(path,body='',headers={}){let r=await fetch(path,{method:'POST',headers:{'X-HSuite':'1',...headers},body});if(!r.ok)throw Error(r.status);return r}
+function button(label,fn){let b=add('button',label);b.onclick=async()=>{b.disabled=true;info('در حال بررسی…');try{await fn();info('انجام شد')}catch{info('درخواست رد شد یا ارتباط قطع است. تأیید رایانه و تنظیمات را بررسی کنید.')}finally{b.disabled=false}}}
+async function init(){
+let data=await(await post('/pair','',{'X-Code':key})).json();key='';info('نشست خصوصی • ۱۵ دقیقه');$('title').textContent=data.mode;
+if(data.mode==='remote') ['پخش یا مکث','بعدی','قبلی','توقف موسیقی','مکث دانلودهای قابل ادامه','ادامهٔ صف دانلود'].forEach((label,i)=>button(label,()=>post('/control/'+(i+1))));
+if(data.mode==='clipboard'){let t=add('textarea');t.maxLength=8192;t.placeholder='متن برای رایانه';button('ارسال متن با تأیید رایانه',()=>post('/clip/write',t.value));button('دریافت از رایانه',async()=>{t.value=await(await post('/clip/read')).text()});button('کپی در گوشی',()=>navigator.clipboard.writeText(t.value))}
+if(data.mode==='drop'){let f=add('input');f.type='file';button('ارسال به رایانه • حداکثر ۲۵۶ مگابایت',()=>{if(!f.files.length||f.files[0].size>268435456)throw Error();return post('/upload',f.files[0])})}
+data.names.forEach((name,i)=>{if(data.mode==='gallery'){let img=add('img','','cards');img.alt=name;img.loading='lazy';img.src='/file/'+i;img.onclick=()=>window.open(img.src,'_blank','noopener')}else{let a=add('a',name);a.href='/file/'+i;a.download=name}})
+}
+init().catch(()=>info('کد مصرف شده یا نشست پایان یافته است. از رایانه نشست تازه‌ای بسازید.'));
+</script></html>
