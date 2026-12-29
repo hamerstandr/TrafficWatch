@@ -1,0 +1,14 @@
+{
+  "id": "example-preview",
+  "name": "Example reference",
+  "description": "Static example only",
+  "version": "0.1.0",
+  "author": "Example",
+  "isEnabled": false,
+  "displayOrder": 0,
+  "iconPath": "",
+  "settings": {},
+  "apiEndpoint": "",
+  "apiPort": 0,
+  "lastUpdateCheck": null
+}

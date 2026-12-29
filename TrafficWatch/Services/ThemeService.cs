@@ -1,4 +1,4 @@
-﻿using System.Windows;
+using System.Windows;
 using System.Windows.Media;
 
 namespace TrafficWatch.Services
@@ -12,6 +12,17 @@ namespace TrafficWatch.Services
 
         public static void UpdateThemeResources(ResourceDictionary dictionary)
         {
+            if (!SystemParameters.HighContrast)
+            {
+                dictionary["WindowBackground"] = new SolidColorBrush(Color.FromArgb((byte)(IsWindowTransparencyEnabled ? 238 : 255), 20, 34, 55));
+                dictionary["WindowForeground"] = new SolidColorBrush(Color.FromRgb(238, 248, 255));
+                dictionary["HeaderBackground"] = new SolidColorBrush(Color.FromArgb(220, 36, 61, 82));
+                dictionary["CottonSwabSliderThumb"] = new SolidColorBrush(Color.FromRgb(136, 255, 244));
+                dictionary["CottonSwabSliderTrackFill"] = new SolidColorBrush(Color.FromRgb(50, 207, 194));
+                dictionary["CottonSwabSliderThumbHover"] = new SolidColorBrush(Color.FromRgb(192, 230, 255));
+                dictionary["CottonSwabSliderThumbPressed"] = new SolidColorBrush(Color.FromRgb(156, 169, 252));
+                return;
+            }
             dictionary["WindowBackground"] = new SolidColorBrush(GetWindowBackgroundColor());
 
             SetBrush(dictionary, "WindowForeground", "ImmersiveApplicationTextDarkTheme");

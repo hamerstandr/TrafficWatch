@@ -174,8 +174,8 @@ namespace TrafficWatch.Control
             _downloadPath = new Path
             {
                 Data = downloadGeometry,
-                Fill = new SolidColorBrush(Color.FromArgb(60, 0, 255, 0)),
-                Stroke = new SolidColorBrush(Colors.Green),
+                Fill = SystemParameters.HighContrast ? Brushes.Transparent : new SolidColorBrush(Color.FromArgb(24, 108, 235, 221)),
+                Stroke = SystemParameters.HighContrast ? SystemColors.WindowTextBrush : new SolidColorBrush(Color.FromRgb(108, 235, 221)),
                 StrokeThickness = 2
             };
             _chartCanvas.Children.Add(_downloadPath);
@@ -209,9 +209,10 @@ namespace TrafficWatch.Control
                 _uploadPath = new Path
                 {
                     Data = uploadGeometry,
-                    Fill = new SolidColorBrush(Color.FromArgb(40, 255, 0, 0)),
-                    Stroke = new SolidColorBrush(Colors.Red),
-                    StrokeThickness = 2
+                    Fill = SystemParameters.HighContrast ? Brushes.Transparent : new SolidColorBrush(Color.FromArgb(18, 255, 158, 158)),
+                    Stroke = SystemParameters.HighContrast ? SystemColors.WindowTextBrush : new SolidColorBrush(Color.FromRgb(255, 158, 158)),
+                    StrokeThickness = 2,
+                    StrokeDashArray = new DoubleCollection { 3, 2 }
                 };
                 _chartCanvas.Children.Add(_uploadPath);
             }

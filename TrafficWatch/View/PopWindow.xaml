@@ -1,4 +1,4 @@
-﻿<Window x:Class="TrafficWatch.PopWindow"
+<Window Icon="pack://application:,,,/TrafficWatch;component/Assets/traffic.ico" x:Class="TrafficWatch.PopWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:TrafficWatch"
         xmlns:Controls="clr-namespace:TrafficWatch.Control"
         mc:Ignorable="d"
-        Title="TrafficWatch" Height="333.425" Width="199.823" Topmost="True"
+        Title="&#1662;&#1575;&#1740;&#1588; &#1588;&#1576;&#1705;&#1607;" Height="333.425" Width="199.823" Topmost="True"
         ShowInTaskbar="False"
         AllowsTransparency="True"
         SnapsToDevicePixels="True"
@@ -24,9 +24,9 @@
         MouseDown="VolumeWindow_MouseDown">
     <Window.Resources>
         <SolidColorBrush x:Key="WindowForeground"
-                         Color="Black" />
+                         Color="#F1FAFF" />
         <SolidColorBrush x:Key="WindowBackground"
-                         Color="White" />
+                         Color="#142237" />
         <SolidColorBrush x:Key="CottonSwabSliderTrackBackground"
                          Color="#39FFFFFF" />
         <SolidColorBrush x:Key="CottonSwabSliderThumb"
@@ -317,7 +317,7 @@
                         <ContentPresenter x:Name="contentPresenter" ContentTemplate="{TemplateBinding ContentTemplate}" Content="{TemplateBinding Content}" ContentStringFormat="{TemplateBinding ContentStringFormat}" Focusable="False" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Grid>
                 </Button>-->
-                <Grid x:Name="ButtenView" MouseEnter="ButtenView_MouseEnter" MouseLeave="ButtenView_MouseLeave" MouseLeftButtonDown="ButtenView_MouseLeftButtonDown"  Margin="139,9,0,165" HorizontalAlignment="Left" Width="24">
+                <Grid x:Name="ButtenView" MouseEnter="ButtenView_MouseEnter" MouseLeave="ButtenView_MouseLeave" MouseLeftButtonDown="ButtenView_MouseLeftButtonDown"  Margin="139,9,0,0" HorizontalAlignment="Left" Width="24">
                     <Grid.Background>
                         <LinearGradientBrush EndPoint="0.5,1" StartPoint="0.5,0">
                             <GradientStop Color="#19000000" Offset="0"/>
@@ -334,21 +334,21 @@
                         </Path.RenderTransform>
                     </Path>
                 </Grid>
-                <Label Content="InterfaceType :" HorizontalAlignment="Left" Margin="14,37,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
+                <Label Content="&#1606;&#1608;&#1593; &#1575;&#1578;&#1589;&#1575;&#1604;:" HorizontalAlignment="Left" Margin="14,37,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
                 <Label x:Name="lblInterfaceType" Content="-" HorizontalAlignment="Left" Margin="122,37,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
 
                 <Label x:Name="lblDownload" Content="0" HorizontalAlignment="Left" Margin="122,94,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
-                <Label Content="▲ Speed Upload :" HorizontalAlignment="Left" Margin="10,68,0,0" VerticalAlignment="Top" Foreground="#FFFB0303"/>
+                <Label Content="▲ &#8593; &#1575;&#1585;&#1587;&#1575;&#1604;:" HorizontalAlignment="Left" Margin="10,68,0,0" VerticalAlignment="Top" Foreground="#FFFEAEB0"/>
 
                 <Label x:Name="labelIPAddress" Content="127.0.0.1" HorizontalAlignment="Left" Margin="101,120,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
-                <Label Content="▼ Speed Download :" HorizontalAlignment="Left" Margin="10,94,0,0" VerticalAlignment="Top" Foreground="#FF3AFF00" Background="{x:Null}"/>
+                <Label Content="▼ &#8595; &#1583;&#1585;&#1740;&#1575;&#1601;&#1578;:" HorizontalAlignment="Left" Margin="10,94,0,0" VerticalAlignment="Top" Foreground="#FF78EAD0" Background="{x:Null}"/>
                 <Label x:Name="lblUpload" Content="0" HorizontalAlignment="Left" Margin="122,68,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
-                <Label Content="IPAddress :" HorizontalAlignment="Left" Margin="10,120,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
+                <Label Content="&#1606;&#1588;&#1575;&#1606;&#1740; IP:" HorizontalAlignment="Left" Margin="10,120,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
 
-                <Label Content="All Traffic Send" HorizontalAlignment="Left" Margin="10,146,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
+                <Label Content="کل ترافیک ارسالی" HorizontalAlignment="Left" Margin="10,146,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
                 <Label x:Name="lblBytesSent" Content="0" HorizontalAlignment="Left" Margin="122,146,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
 
-                <Label Content="All Traffic Received" HorizontalAlignment="Left" Margin="10,172,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
+                <Label Content="کل ترافیک دریافتی" HorizontalAlignment="Left" Margin="10,172,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
                 <Label x:Name="lblBytesReceived" Content="0" HorizontalAlignment="Left" Margin="122,172,0,0" VerticalAlignment="Top" Foreground="{DynamicResource WindowForeground}"/>
 
             </Grid>
@@ -360,11 +360,11 @@
                 </Grid.ColumnDefinitions>
 
                 <StackPanel Orientation="Horizontal">
-                    <Label  Content="▲" Grid.Column="0" Foreground="#FFFB0303" Margin="5,0,0,0" />
+                    <Label  Content="▲" Grid.Column="0" Foreground="#FFFEAEB0" Margin="5,0,0,0" />
                     <Label  Content="{Binding Content, ElementName=lblUpload}" Margin="-5,0,0,0" Grid.Column="0" Foreground="White" />
                 </StackPanel>
                 <StackPanel Orientation="Horizontal" Grid.Column="1" >
-                    <Label  Content="▼"  Background="{x:Null}" Foreground="#FF3AFF00" />
+                    <Label  Content="▼"  Background="{x:Null}" Foreground="#FF78EAD0" />
                     <Label  Content="{Binding Content, ElementName=lblDownload}" Margin="-5,0,0,0" HorizontalAlignment="Left"  Background="{x:Null}" Foreground="White" />
                 </StackPanel>
                 <Button Grid.Column="2"  HorizontalAlignment="Right" Margin="0,0,0,0" VerticalAlignment="Top" Width="32" Height="32" Background="#02000000" BorderBrush="{x:Null}" Foreground="White" RenderTransformOrigin="0.5,0.5"/>

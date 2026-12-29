@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
         mc:Ignorable="d" 
-        d:DesignHeight="300" d:DesignWidth="500">
+        FlowDirection="RightToLeft" FontFamily="Segoe UI, Tahoma" d:DesignHeight="300" d:DesignWidth="500">
     <Grid Margin="10">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
             <TextBlock x:Name="TxtAddonName" 
@@ -13,15 +13,15 @@
                        HorizontalAlignment="Center"
                        Foreground="{DynamicResource WindowForeground}"
                        Margin="0,0,0,10"/>
-            <TextBlock Text="This addon does not have a custom view yet." 
+            <TextBlock Text="&#1575;&#1740;&#1606; &#1575;&#1576;&#1586;&#1575;&#1585; &#1607;&#1606;&#1608;&#1586; &#1606;&#1605;&#1575;&#1740; &#1575;&#1582;&#1578;&#1589;&#1575;&#1589;&#1740; &#1606;&#1583;&#1575;&#1585;&#1583;."
                        FontSize="14"
                        HorizontalAlignment="Center"
-                       Foreground="Gray"
+                       Foreground="{DynamicResource WindowForeground}"
                        Margin="0,0,0,5"/>
             <TextBlock x:Name="TxtAddonDescription"
                        FontSize="12"
                        HorizontalAlignment="Center"
-                       Foreground="LightGray"
+                       Foreground="{DynamicResource WindowForeground}"
                        TextWrapping="Wrap"
                        MaxWidth="400"/>
         </StackPanel>

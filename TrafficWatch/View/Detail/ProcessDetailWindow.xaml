@@ -1,11 +1,11 @@
-﻿<Window x:Class="TrafficWatch.View.Detail.ProcessDetailWindow"
+<Window Icon="pack://application:,,,/TrafficWatch;component/Assets/traffic.ico" x:Class="TrafficWatch.View.Detail.ProcessDetailWindow"
          xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
         SourceInitialized="Window_SourceInitialized"
-        Title="Process Detail" Height="178.791" Width="500" MinWidth="300" MinHeight="190" WindowStartupLocation="CenterScreen">
+        Title="جزئیات پردازش" Height="178.791" Width="500" MinWidth="300" MinHeight="190" WindowStartupLocation="CenterScreen">
 
     <Window.Resources>
         <Style TargetType="RowDefinition">
@@ -38,24 +38,24 @@
             <ColumnDefinition />
         </Grid.ColumnDefinitions>
 
-        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="PID"/>
-        <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="Process Name"/>
-        <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="Process Path"/>
+        <TextBlock Grid.Row="0" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="شناسه پردازش (PID)"/>
+        <TextBlock Grid.Row="1" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="نام پردازش"/>
+        <TextBlock Grid.Row="2" Grid.Column="0" Style="{StaticResource LeftLabel}" Text="مسیر پردازش"/>
 
         <TextBlock Name="ProcessID" Grid.Row="0" Grid.Column="1" Style="{StaticResource RightLabel}" Text="0" />
         <DockPanel Grid.Row="1" Grid.Column="1" Style="{StaticResource RightLabel}">
             <Image Name="ProcessIcon" VerticalAlignment="Center" Height="{Binding ElementName=ProcessName, Path=FontSize}"/>
-            <TextBlock Name="ProcessName" VerticalAlignment="Center" Text="Unknown" />
+            <TextBlock Name="ProcessName" VerticalAlignment="Center" Text="نامشخص" />
         </DockPanel>
 
         <TextBlock Name="ProcessPath" Grid.Row="2" Grid.Column="1" Style="{StaticResource RightLabel}"  />
         <Button Name="OpenButton" Grid.Row="3" Grid.Column="1" Style="{StaticResource RightLabel}" HorizontalAlignment="Left" Click="OpenButton_Click">
             <DockPanel>
                 <Image Name="OpenButtonImage" VerticalAlignment="Center" Height="{Binding ElementName=OpenButtonText, Path=FontSize}"/>
-                <TextBlock Name="OpenButtonText" VerticalAlignment="Center" Text="Open Path In FileExplorer" />
+                <TextBlock Name="OpenButtonText" VerticalAlignment="Center" Text="باز کردن مسیر فایل" />
             </DockPanel>
         </Button>
-        <Button Name="MonitorButton" Content="Monitor Process" Grid.Row="3" Grid.Column="1" Style="{StaticResource RightLabel}" HorizontalAlignment="Left" Margin="166,5,0,6" Click="OpenButton_Click"/>
+        <Button Name="MonitorButton" Content="پایش پردازش" Grid.Row="3" Grid.Column="1" Style="{StaticResource RightLabel}" HorizontalAlignment="Left" Margin="166,5,0,6" Click="OpenButton_Click"/>
 
 
     </Grid>

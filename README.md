@@ -1,10 +1,16 @@
 # H Suite · TrafficWatch
 
-[راهنمای فارسی نصب، کنترل، پخش روی گوشی و به‌روزرسانی](HSuite/README.md) · [Windows installer builds](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml)
+[راهنمای فارسی](README.fa.md) · [Windows source CI](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml) · [H Suite](https://github.com/hamerstandr/H-Suite)
 
-Version 1.1 adds H.Drop, H.Gallery, H.Clipboard, H.Remote and H.Storage. See [pairing and signing](HSuite/README.md) for private HTTPS setup, transfer limits and the test certificate.
+## Current source preview (2.1.0-preview.1)
 
-H.Center launches the four desktop applications plus H.Focus and H.Notes. The H Suite settings tab controls music and resumable downloads, shows attributed session bytes and switches the shared glass palette. Enable Local companion status only if you trust other processes on your Windows account.
+TrafficWatch is the independent Windows network-monitor repository. The actively integrated H Suite source is [H-Suite](https://github.com/hamerstandr/H-Suite/tree/8ff821819cc0bbc90e7bc5b36561758c4c0be21b/apps/TrafficWatch). This branch ports its tested glass dashboard, Persian RTL cards and aligned numeric values, traffic graph palette, history and process-monitor views, and shared window icon, plus aligned log4net 3.7.0 project references and an isolated WPF visual QA harness. The standalone current-user companion pipe and local settings remain independent; do not assume interchangeability with newer H Suite builds.
+
+- [Source prereleases](https://github.com/hamerstandr/TrafficWatch/releases): source only, not a signed Windows installer. Historical tracked generated output is excluded from release archives. Do not treat Actions artifacts as production installers.
+- [Developer source package](https://github.com/hamerstandr/TrafficWatch/pkgs/nuget/hamerstandr.TrafficWatch.Dashboard.Source): a source reference for the dashboard add-on metadata contract, not an app or executable library. Availability depends on a successful package publish; see [package notes](DeveloperPackage/README.md).
+- [VisualQA](VisualQA/README.md): 12 synthetic renders were successful in the H Suite source at 420×360 and 640×480. Standalone CI builds and runs them without packet capture. Actual capture, live companion connections, native taskbar interaction and installation are not claimed tested by this port.
+
+The historical H Suite integration guide is [archived here](HSuite/README.md); current integrated installation is maintained separately. Enable Local companion status only on a trusted Windows account.
 
 Windows network usage monitor with a WPF desktop interface.
 
@@ -30,7 +36,7 @@ Sharing defaults to off. The switch stores a DWORD in `HKCU\Software\TrafficWatc
 
 ## Build and run
 
-The current [desktop project](TrafficWatch/TrafficWatch.csproj) and [WPF virtual-desktop project](VirtualDesktop.WPF/VirtualDesktop.WPF.csproj) target `net10.0-windows`. Use Windows and the .NET 10 SDK for a source build; the Persian guide contains older build prerequisites.
+The current [desktop project](TrafficWatch/TrafficWatch.csproj) and [WPF virtual-desktop project](VirtualDesktop.WPF/VirtualDesktop.WPF.csproj) target `net10.0-windows`. Use Windows and the .NET 10 SDK for a source build. Install a supported capture driver from its official source only if packet capture is needed.
 
 ```powershell
 dotnet build .\TrafficWatch\TrafficWatch.csproj -c Release

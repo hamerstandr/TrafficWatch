@@ -1,5 +1,8 @@
-name: H Suite Windows
-on: [push, pull_request, workflow_dispatch]
+name: TrafficWatch source CI and preview
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -7,34 +10,82 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@v5
         with:
           dotnet-version: 10.0.x
       - run: dotnet build TrafficWatch/TrafficWatch.csproj -c Release
-      - if: hashFiles('HSuite/Test.ps1') != ''
-        run: ./HSuite/Test.ps1
-      - uses: actions/checkout@v6
+      - name: Synthetic WPF render verification (no packet capture)
+        shell: pwsh
+        run: dotnet run --project VisualQA/TrafficVisualQA.csproj -c Release -- "$env:RUNNER_TEMP/traffic-visual"
+      - name: Retain render evidence
+        uses: actions/upload-artifact@v4
         with:
-          repository: hamerstandr/music-player-H
-          ref: 34da3fc59465073cecb692641add82ba8dae644e
-          path: companions/player
-          persist-credentials: false
-      - uses: actions/checkout@v6
-        with:
-          repository: hamerstandr/DownloadManagerH
-          ref: 577ec10474cbb121f307c85e659358341621d0ff
-          path: companions/downloads
-          persist-credentials: false
-      - uses: actions/checkout@v6
-        with:
-          repository: hamerstandr/ToDoHWork2
-          ref: 036fdd7355fc1b836bf1cad3d3622dceed0a3f32
-          path: companions/tasks
-          persist-credentials: false
-      - run: dotnet run --project HSuite/Center -c Release -- --test-suite
-      - run: ./HSuite/Build.ps1
-      - uses: actions/upload-artifact@v4
-        with:
-          name: H-Suite-Windows-x64
-          path: installer/
+          name: TrafficWatch-visual-QA
+          path: ${{ runner.temp }}/traffic-visual/*.png
           if-no-files-found: error
+  source-release:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[release-source-2.1.0-preview.1]')))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Verify the exact GitHub source archives before making the tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=v2.1.0-preview.1
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag"; then
+            echo "Tag already exists; refusing overwrite"; exit 1
+          else
+            [ "$?" -eq 2 ]
+          fi
+          tmp="$(mktemp -d)"
+          git archive --format=tar HEAD > "$tmp/local.tar"
+          gh api "repos/$GITHUB_REPOSITORY/zipball/$GITHUB_SHA" > "$tmp/github.zip"
+          gh api "repos/$GITHUB_REPOSITORY/tarball/$GITHUB_SHA" > "$tmp/github.tar.gz"
+          python3 DeveloperPackage/verify_archives.py "$tmp/local.tar" "$tmp/github.zip" "$tmp/github.tar.gz"
+      - name: Publish source prerelease (no executable assets)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create v2.1.0-preview.1 --target "$GITHUB_SHA" --prerelease --title "TrafficWatch 2.1.0-preview.1 — source" --notes "Source-only preview. Persian glass dashboard, graph and process-monitor views aligned with H Suite; standalone current-user IPC remains independent. Windows build and synthetic render CI passed. No installer, signed binary or live capture test is provided. Existing rights and third-party terms apply."
+  developer-source-package:
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[release-source-2.1.0-preview.1]')))
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: 10.0.x
+      - name: Pack and verify source-only contents
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet pack DeveloperPackage/TrafficWatch.Dashboard.Source.csproj -c Release -o "$RUNNER_TEMP/traffic-package"
+          python3 DeveloperPackage/verify_package.py "$RUNNER_TEMP/traffic-package/hamerstandr.TrafficWatch.Dashboard.Source.2.1.0-preview.1.nupkg"
+          consumer="$RUNNER_TEMP/traffic-consumer"
+          mkdir -p "$consumer"
+          cat > "$consumer/Consumer.csproj" <<'XML'
+          <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="hamerstandr.TrafficWatch.Dashboard.Source" Version="[2.1.0-preview.1]" /></ItemGroup></Project>
+          XML
+          dotnet restore "$consumer/Consumer.csproj" --source "$RUNNER_TEMP/traffic-package" --packages "$consumer/nuget" -p:NuGetAudit=false
+          dotnet build "$consumer/Consumer.csproj" -c Release --no-restore
+      - name: Publish exact developer reference package (no duplicate overwrite)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: dotnet nuget push "$RUNNER_TEMP/traffic-package/hamerstandr.TrafficWatch.Dashboard.Source.2.1.0-preview.1.nupkg" --api-key "$GH_TOKEN" --source "https://nuget.pkg.github.com/hamerstandr/index.json"

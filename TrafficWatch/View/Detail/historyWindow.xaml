@@ -1,4 +1,4 @@
-﻿<Window x:Class="TrafficWatch.View.Detail.historyWindow"
+<Window Icon="pack://application:,,,/TrafficWatch;component/Assets/traffic.ico" x:Class="TrafficWatch.View.Detail.historyWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -7,12 +7,12 @@
         mc:Ignorable="d"
         Foreground="{DynamicResource WindowForeground}"
         Background="{DynamicResource WindowBackground}"
-        Title="historyWindow" Height="265" Width="230"  AllowsTransparency="True" WindowStyle="None">
+        Title="تاریخچه شبکه" Height="265" Width="230"  AllowsTransparency="True" WindowStyle="None">
     <Window.Resources>
         <SolidColorBrush x:Key="WindowForeground"
-                         Color="Black" />
+                         Color="#F1FAFF" />
         <SolidColorBrush x:Key="WindowBackground"
-                         Color="White" />
+                         Color="#142237" />
         <SolidColorBrush x:Key="CottonSwabSliderTrackBackground"
                          Color="#39FFFFFF" />
         <SolidColorBrush x:Key="CottonSwabSliderThumb"
@@ -317,7 +317,7 @@
                     </Viewbox>
                 </Button>
                 <Button x:Name="ButtonMaximized" IsEnabled="False" Width="45" Height="25" Content="¨" FontSize="14" FontFamily="Wingdings" Background="#02000000" Foreground="White" Template="{DynamicResource ButtonMaxMinTemplate}" BorderBrush="{x:Null}" Click="ButtonMaximized_Click" />
-                <Button x:Name="ButtonClose" Width="55" ToolTip="Close" Height="25"  Background="#02000000" Foreground="White" FontSize="18" Click="ButtonClose_Click" BorderBrush="{x:Null}" Template="{DynamicResource ButtonCloseTemplate}">
+                <Button x:Name="ButtonClose" Width="55" ToolTip="بستن" Height="25"  Background="#02000000" Foreground="White" FontSize="18" Click="ButtonClose_Click" BorderBrush="{x:Null}" Template="{DynamicResource ButtonCloseTemplate}">
                     <Viewbox >
                         <Grid Width="48" Height="48" Visibility="Visible">
                             <Path Data="M0,0L8.934021,0 16,7.5419992 23.062012,0 32,0 20.468018,12.315997 31.94397,24.570001 23.013977,24.570001 16.000977,17.083998 8.9890137,24.570001 0.052001953,24.570001 11.530029,12.315997z" Stretch="Uniform" Fill="#FFFFFFFF" Width="26" Height="26" Margin="0,0,0,0" RenderTransformOrigin="0.5,0.5">
@@ -333,31 +333,31 @@
                 </Button>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="10,0,0,0" >
-                <TextBlock Text="Max Speed Download :"/>
+                <TextBlock Text="&#1576;&#1740;&#1588;&#1740;&#1606;&#1607; &#1583;&#1585;&#1740;&#1575;&#1601;&#1578;:"/>
                 <TextBlock Text="{Binding MaxSpeed, Mode=OneWay}"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="10,15,0,0">
-                <TextBlock Text="Day Upload :" HorizontalAlignment="Left" VerticalAlignment="Top" />
+                <TextBlock Text="&#1575;&#1585;&#1587;&#1575;&#1604; &#1575;&#1605;&#1585;&#1608;&#1586;:" HorizontalAlignment="Left" VerticalAlignment="Top" />
                 <TextBlock Text="{Binding Dayupload, Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                <TextBlock Text="Day Download :" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
+                <TextBlock Text="&#1583;&#1585;&#1740;&#1575;&#1601;&#1578; &#1575;&#1605;&#1585;&#1608;&#1586;:" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
                 <TextBlock Text="{Binding Daydownload, Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                <TextBlock Text="Month Upload :" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
+                <TextBlock Text="&#1575;&#1585;&#1587;&#1575;&#1604; &#1605;&#1575;&#1607;:" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
                 <TextBlock Text="{Binding Monthupload, Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                <TextBlock Text="Month Download :" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
+                <TextBlock Text="&#1583;&#1585;&#1740;&#1575;&#1601;&#1578; &#1605;&#1575;&#1607;:" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
                 <TextBlock Text="{Binding Monthdownload, Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                <TextBlock Text="Total Upload :" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
+                <TextBlock Text="&#1705;&#1604; &#1575;&#1585;&#1587;&#1575;&#1604;:" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
                 <TextBlock Text="{Binding Totalupload,Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
             <StackPanel Orientation="Horizontal" Margin="0,15,0,0">
-                <TextBlock Text="Total Download :" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
+                <TextBlock Text="&#1705;&#1604; &#1583;&#1585;&#1740;&#1575;&#1601;&#1578;:" HorizontalAlignment="Left" VerticalAlignment="Top"   Margin="10,0"/>
                 <TextBlock Text="{Binding Totaldownload,Mode=OneWay}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="5,0"/>
             </StackPanel>
         </StackPanel>

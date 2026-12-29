@@ -4,24 +4,24 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
         mc:Ignorable="d" 
-        d:DesignHeight="300" d:DesignWidth="500">
+        FlowDirection="RightToLeft" FontFamily="Segoe UI, Tahoma" d:DesignHeight="300" d:DesignWidth="500">
     <Grid Margin="10">
         <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock Text="Music Player Integration" 
+            <TextBlock Text="اتصال پخش‌کننده موسیقی"
                        FontSize="20" 
                        FontWeight="Bold"
                        HorizontalAlignment="Center"
                        Foreground="{DynamicResource WindowForeground}"
                        Margin="0,0,0,10"/>
-            <TextBlock Text="This addon is under development." 
+            <TextBlock Text="&#1575;&#1740;&#1606; &#1575;&#1576;&#1586;&#1575;&#1585; &#1583;&#1585; &#1581;&#1575;&#1604; &#1578;&#1608;&#1587;&#1593;&#1607; &#1575;&#1587;&#1578;."
                        FontSize="14"
                        HorizontalAlignment="Center"
-                       Foreground="Gray"
+                       Foreground="{DynamicResource WindowForeground}"
                        Margin="0,0,0,20"/>
-            <TextBlock Text="Coming soon: Now Playing, Album Art, Playback Controls" 
+            <TextBlock Text="&#1602;&#1575;&#1576;&#1604;&#1740;&#1578; &#1705;&#1606;&#1578;&#1585;&#1604; &#1662;&#1582;&#1588; &#1607;&#1606;&#1608;&#1586; &#1583;&#1585; &#1575;&#1740;&#1606; &#1662;&#1606;&#1604; &#1575;&#1585;&#1575;&#1574;&#1607; &#1606;&#1588;&#1583;&#1607; &#1575;&#1587;&#1578;."
                        FontSize="12"
                        HorizontalAlignment="Center"
-                       Foreground="LightGray"/>
+                       Foreground="{DynamicResource WindowForeground}"/>
         </StackPanel>
     </Grid>
 </UserControl>

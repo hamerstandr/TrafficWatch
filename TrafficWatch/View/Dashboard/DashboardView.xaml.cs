@@ -65,7 +65,7 @@ namespace TrafficWatch.View.Dashboard
         {
             var tabItem = new TabItem
             {
-                Header = addon.Name,
+                Header = (addon.Id.ToLowerInvariant() switch { "download-manager" => "\u2193", "music-player" => "\u266b", "system-monitor" => "\u25a6", _ => "\u25c7" }) + "  " + addon.Name,
                 Tag = addon.Id
             };
 

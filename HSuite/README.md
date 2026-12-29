@@ -1,4 +1,7 @@
-# H Suite برای Windows x64
+# H Suite برای Windows x64 — راهنمای تاریخی
+
+**توجه:** این راهنما مربوط به ساخت‌های قدیمی است. انتشار فعلی این مخزن فقط سورس و بستهٔ مرجع توسعه‌دهندگان است؛ این مخزن دیگر نصب‌کننده یا خودامضای قابل نصب را توزیع نمی‌کند. برای نسخهٔ یکپارچه و وضعیت امضا و نصب به [H Suite](https://github.com/hamerstandr/H-Suite) مراجعه کنید. دستورات زیر را به‌عنوان راهنمای نصب نسخهٔ جاری تلقی نکنید.
+
 
 [آخرین ساخت‌ها](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml) · [پخش‌کننده](https://github.com/hamerstandr/music-player-H) · [دانلود](https://github.com/hamerstandr/DownloadManagerH) · [دفترها](https://github.com/hamerstandr/ToDoHWork2)
 

@@ -1,0 +1,24 @@
+# Source archives omit tracked IDE/build artifacts without altering history.
+/.vs export-ignore
+/packages export-ignore
+**/.vs export-ignore
+**/bin export-ignore
+**/Bin export-ignore
+**/obj export-ignore
+**/packages export-ignore
+**/installer export-ignore
+**/bundle export-ignore
+**/Signing export-ignore
+*.exe export-ignore
+*.dll export-ignore
+*.pdb export-ignore
+*.msi export-ignore
+*.nupkg export-ignore
+*.snupkg export-ignore
+*.p7s export-ignore
+*.pfx export-ignore
+*.p12 export-ignore
+*.snk export-ignore
+*.zip export-ignore
+*.suo export-ignore
+*.user export-ignore

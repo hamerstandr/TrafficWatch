@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <IsPackable>true</IsPackable>
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <PackageId>hamerstandr.TrafficWatch.Dashboard.Source</PackageId>
+    <Version>2.1.0-preview.1</Version>
+    <Authors>Hamed Momen</Authors>
+    <Description>Non-executing source reference for the TrafficWatch dashboard add-on metadata model.</Description>
+    <RepositoryUrl>https://github.com/hamerstandr/TrafficWatch</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageProjectUrl>https://github.com/hamerstandr/TrafficWatch</PackageProjectUrl>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageTags>trafficwatch dashboard reference source</PackageTags>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="." />
+    <Content Include="../TrafficWatch/Models/Dashboard/AddonInfo.cs" Pack="true" PackagePath="contentFiles/any/any/TrafficWatch.Dashboard/AddonInfo.cs" BuildAction="None" PackageCopyToOutput="false" />
+    <Content Include="addon.example.json" Pack="true" PackagePath="contentFiles/any/any/TrafficWatch.Dashboard/addon.example.json" BuildAction="None" PackageCopyToOutput="false" />
+  </ItemGroup>
+</Project>

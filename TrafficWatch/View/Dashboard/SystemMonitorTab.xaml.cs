@@ -17,11 +17,12 @@ namespace TrafficWatch.View.Dashboard
         private PerformanceCounter _cpuCounter;
         private PerformanceCounter _ramCounter;
 
-        public SystemMonitorTab(AddonInfo addonInfo)
+        public SystemMonitorTab(AddonInfo addonInfo, bool preview = false)
         {
             InitializeComponent();
             _addonInfo = addonInfo;
             
+            if (preview) { TxtCPU.Text="24%"; TxtRAM.Text="4 GB / 16 GB"; TxtDisk.Text="78 GB / 256 GB"; TxtNetwork.Text="820 KB/s"; return; }
             InitializePerformanceCounters();
             
             // تنظیم تایمر برای بروزرسانی خودکار
@@ -78,11 +79,11 @@ namespace TrafficWatch.View.Dashboard
                     
                     // تغییر رنگ بر اساس میزان مصرف
                     if (cpuValue > 80)
-                        TxtCPU.Foreground = System.Windows.Media.Brushes.Red;
+                        TxtCPU.Foreground = System.Windows.Media.Brushes.LightSalmon;
                     else if (cpuValue > 50)
-                        TxtCPU.Foreground = System.Windows.Media.Brushes.Orange;
+                        TxtCPU.Foreground = System.Windows.Media.Brushes.Khaki;
                     else
-                        TxtCPU.Foreground = System.Windows.Media.Brushes.Green;
+                        TxtCPU.Foreground = System.Windows.Media.Brushes.PaleGreen;
                 }
 
                 // RAM
@@ -97,11 +98,11 @@ namespace TrafficWatch.View.Dashboard
                     TxtRAM.Text = $"{usedRam:F0} MB / {totalRam:F0} MB ({ramPercent:F1}%)";
                     
                     if (ramPercent > 80)
-                        TxtRAM.Foreground = System.Windows.Media.Brushes.Red;
+                        TxtRAM.Foreground = System.Windows.Media.Brushes.LightSalmon;
                     else if (ramPercent > 50)
-                        TxtRAM.Foreground = System.Windows.Media.Brushes.Orange;
+                        TxtRAM.Foreground = System.Windows.Media.Brushes.Khaki;
                     else
-                        TxtRAM.Foreground = System.Windows.Media.Brushes.Green;
+                        TxtRAM.Foreground = System.Windows.Media.Brushes.PaleGreen;
                 }
 
                 // Disk
