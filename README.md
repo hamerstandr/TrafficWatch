@@ -28,6 +28,16 @@ Build the latest sources and run the apps as the same Windows user. In **Setting
 
 Sharing defaults to off. The switch stores a DWORD in `HKCU\Software\TrafficWatch\CompanionStatus`. The current-user pipe `TrafficWatchPluginPipe` accepts a newline-delimited JSON request such as `{"method":"status","parameters":{"id":"music-player","value":42}}`. Only the app ID and number are reported. This does not authenticate individual processes within the same account. Do not rely on these values for access control. The separate DownloadManagerH plugin channel is now `DownloadManagerHPluginPipe`. Update external clients accordingly.
 
+## Screenshots — actual WPF visual QA
+
+These are unedited 640×480 PNG renders of the real TrafficWatch WPF views from the [successful Windows CI run](https://github.com/hamerstandr/TrafficWatch/actions/runs/52459894833) at source commit [`f17661d`](https://github.com/hamerstandr/TrafficWatch/commit/f17661db656832e89cb6c47ac07a7afc36b24096). The [isolated visual harness](VisualQA/README.md) uses synthetic values only; no packet capture, personal network usage, live process list, or installed app session is shown.
+
+| Dashboard | Process-monitor graph |
+| --- | --- |
+| ![TrafficWatch dashboard, Persian RTL interface](docs/screenshots/dashboard-640.png) | ![TrafficWatch monitor graph, isolated test data](docs/screenshots/monitor-640.png) |
+
+![TrafficWatch system monitor, isolated test data](docs/screenshots/system-640.png)
+
 ## What it does
 
 - Displays live upload and download speeds, process-level network activity, and historical usage totals.
