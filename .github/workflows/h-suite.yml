@@ -58,7 +58,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: gh release create v2.1.0-preview.1 --target "$GITHUB_SHA" --prerelease --title "TrafficWatch 2.1.0-preview.1 — source" --notes "Source-only preview. Persian glass dashboard, graph and process-monitor views aligned with H Suite; standalone current-user IPC remains independent. Windows build and synthetic render CI passed. No installer, signed binary or live capture test is provided. Existing rights and third-party terms apply."
   developer-source-package:
-    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && contains(github.event.head_commit.message, '[release-source-2.1.0-preview.1]')))
+    if: github.ref == 'refs/heads/master' && (github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (contains(github.event.head_commit.message, '[release-source-2.1.0-preview.1]') || contains(github.event.head_commit.message, '[publish-traffic-package-preview.1]'))))
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -82,7 +82,7 @@ jobs:
           cat > "$consumer/Consumer.csproj" <<'XML'
           <Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><TargetFramework>net10.0</TargetFramework></PropertyGroup><ItemGroup><PackageReference Include="hamerstandr.TrafficWatch.Dashboard.Source" Version="[2.1.0-preview.1]" /></ItemGroup></Project>
           XML
-          dotnet restore "$consumer/Consumer.csproj" --source "$RUNNER_TEMP/traffic-package" --packages "$consumer/nuget" -p:NuGetAudit=false
+          dotnet restore "$consumer/Consumer.csproj" --source "$RUNNER_TEMP/traffic-package" --packages "$RUNNER_TEMP/traffic-consumer-packages" -p:NuGetAudit=false
           dotnet build "$consumer/Consumer.csproj" -c Release --no-restore
       - name: Publish exact developer reference package (no duplicate overwrite)
         env:
