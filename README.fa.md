@@ -1,5 +1,10 @@
 # TrafficWatch - مانیتور ترافیک شبکه
 
+## وضعیت نسخهٔ یکپارچه (۱۰ دی ۱۴۰۵)
+
+چهار وضعیت اتصال (قطع، فقط شبکه، فقط اینترانت و اینترنت) در main مجموعه افزوده شده است؛ تشخیص HTTPS تقریبی است. ۳۶ آزمون و ۱۳۲ رندر موفق؛ وضعیت اینترنت روی لپ‌تاپ مشاهده شد. این قابلیت در سورس یکپارچه است، نه تگ مستقل تاریخی. [مستندات و وضعیت آزمون مجموعه](https://github.com/hamerstandr/H-Suite/blob/c3bc78c12994cac5cf9748f0b9b67c75283a4a06/docs/PRODUCT-STATUS.fa.md).
+
+
 <div dir="rtl">
 
 > **نسخهٔ یکپارچه و به‌روزرسانی‌ها:** توسعهٔ جاری این برنامه در [شاخهٔ اصلی H Suite](https://github.com/hamerstandr/H-Suite/tree/main/apps/TrafficWatch) ادامه دارد. برای آخرین نسخهٔ مجموعه، [انتشارهای مرکزی H Suite](https://github.com/hamerstandr/H-Suite/releases) را دنبال کنید. [انتشار مستقل v2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/releases/tag/v2.1.0-preview.1) و [بستهٔ توسعه‌دهندهٔ 2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/pkgs/nuget/hamerstandr.TrafficWatch.Dashboard.Source) با محتوای قبلی حفظ می‌شوند و جایگزین نصب‌کنندهٔ معتبر ویندوز نیستند.
