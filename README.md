@@ -2,6 +2,8 @@
 
 [راهنمای فارسی](README.fa.md) · [Windows source CI](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml) · [H Suite](https://github.com/hamerstandr/H-Suite)
 
+> **Integrated maintenance and releases:** Current integrated development is in [H Suite main](https://github.com/hamerstandr/H-Suite/tree/main/apps/TrafficWatch). Check [central Releases](https://github.com/hamerstandr/H-Suite/releases) for the current suite version. The independent [v2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/releases/tag/v2.1.0-preview.1) and [developer reference package 2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/pkgs/nuget/hamerstandr.TrafficWatch.Dashboard.Source) retain their existing content and version; they are not production Windows installers.
+
 ## Current source preview (2.1.0-preview.1)
 
 TrafficWatch is the independent Windows network-monitor repository. The actively integrated H Suite source is [H-Suite](https://github.com/hamerstandr/H-Suite/tree/8ff821819cc0bbc90e7bc5b36561758c4c0be21b/apps/TrafficWatch). This branch ports its tested glass dashboard, Persian RTL cards and aligned numeric values, traffic graph palette, history and process-monitor views, and shared window icon, plus aligned log4net 3.7.0 project references and an isolated WPF visual QA harness. The standalone current-user companion pipe and local settings remain independent; do not assume interchangeability with newer H Suite builds.
