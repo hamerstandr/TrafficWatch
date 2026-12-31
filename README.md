@@ -1,5 +1,10 @@
 # H Suite · TrafficWatch
 
+## Current integrated suite (December 31, 2026)
+
+H Suite main now distinguishes disconnected, local network only, Iranian intranet only and Internet (HTTPS reachability is approximate). This update and the unified dashboard are in the **integrated** code, not the historical standalone prerelease. [Source and verification status](https://github.com/hamerstandr/H-Suite/blob/c3bc78c12994cac5cf9748f0b9b67c75283a4a06/docs/PRODUCT-STATUS.fa.md). 36 local tests and 132 visual renders passed; only Internet was measured physically. See [central releases](https://github.com/hamerstandr/H-Suite/releases); independent tags/packages have not been relabeled.
+
+
 [راهنمای فارسی](README.fa.md) · [Windows source CI](https://github.com/hamerstandr/TrafficWatch/actions/workflows/h-suite.yml) · [H Suite](https://github.com/hamerstandr/H-Suite)
 
 > **Integrated maintenance and releases:** Current integrated development is in [H Suite main](https://github.com/hamerstandr/H-Suite/tree/main/apps/TrafficWatch). Check [central Releases](https://github.com/hamerstandr/H-Suite/releases) for the current suite version. The independent [v2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/releases/tag/v2.1.0-preview.1) and [developer reference package 2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/pkgs/nuget/hamerstandr.TrafficWatch.Dashboard.Source) retain their existing content and version; they are not production Windows installers.
