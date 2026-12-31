@@ -2,6 +2,8 @@
 
 <div dir="rtl">
 
+> **نسخهٔ یکپارچه و به‌روزرسانی‌ها:** توسعهٔ جاری این برنامه در [شاخهٔ اصلی H Suite](https://github.com/hamerstandr/H-Suite/tree/main/apps/TrafficWatch) ادامه دارد. برای آخرین نسخهٔ مجموعه، [انتشارهای مرکزی H Suite](https://github.com/hamerstandr/H-Suite/releases) را دنبال کنید. [انتشار مستقل v2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/releases/tag/v2.1.0-preview.1) و [بستهٔ توسعه‌دهندهٔ 2.1.0-preview.1](https://github.com/hamerstandr/TrafficWatch/pkgs/nuget/hamerstandr.TrafficWatch.Dashboard.Source) با محتوای قبلی حفظ می‌شوند و جایگزین نصب‌کنندهٔ معتبر ویندوز نیستند.
+
 ## پیش‌نمایش سورس ۲.۱.۰
 
 نسخه مستقل TrafficWatch با ظاهر یکپارچهٔ شیشه‌ای، داشبورد فارسی و نمودار اصلاح‌شده از [مخزن مرکزی H Suite](https://github.com/hamerstandr/H-Suite/tree/8ff821819cc0bbc90e7bc5b36561758c4c0be21b/apps/TrafficWatch) هماهنگ شده است. این انتشار فقط سورس است؛ نصب‌کنندهٔ امضاشدهٔ رسمی یا آزمون ثبت واقعی ترافیک و گوشی تأیید نشده است. [انتشارها](https://github.com/hamerstandr/TrafficWatch/releases) · [بسته مرجع سورس توسعه‌دهندگان](DeveloperPackage/README.md) · [آزمون تصویری](VisualQA/README.md).
