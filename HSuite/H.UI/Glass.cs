@@ -23,6 +23,11 @@ public static class Glass
     {
         if(installed) return;
         installed=true;
+        SuiteControls.Install(dark);
+        foreach(var type in new[]{typeof(System.Windows.Controls.ContextMenu),typeof(System.Windows.Controls.ToolTip)})
+            EventManager.RegisterClassHandler(type,FrameworkElement.LoadedEvent,new RoutedEventHandler((obj,e)=>{
+                if(obj is System.Windows.Controls.Control c && ReferenceEquals(e.OriginalSource,c))Typography.Apply(c);
+            }),true);
         EventManager.RegisterClassHandler(typeof(Window),FrameworkElement.LoadedEvent,
             new RoutedEventHandler((obj,e)=>{
                 if(obj is Window w && ReferenceEquals(e.OriginalSource,w) && !attached.TryGetValue(w,out _))
@@ -48,6 +53,7 @@ public static class Glass
     {
         if(attached.TryGetValue(window,out _))return;
         attached.Add(window,new object());
+        Typography.Apply(window);
         bool native=Native(window,dark);
         bool? last=null;
         void Paint()

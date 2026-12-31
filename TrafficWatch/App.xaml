@@ -6,6 +6,7 @@
     <Application.Resources>
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/H.UI;component/SuiteControls.xaml"/>
                 <ResourceDictionary Source="Control/SystemThemeColors.xaml"/>
                 <ResourceDictionary Source="Control/SuiteVisual.xaml"/>
             </ResourceDictionary.MergedDictionaries>

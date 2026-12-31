@@ -62,6 +62,7 @@
     <None Update="Resources\Pages\css\bulma.css">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\Pages\fonts\Vazirmatn-Regular.ttf;Resources\Pages\fonts\Vazirmatn-OFL.txt" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest"/>
     <None Update="Resources\Pages\fonts\glyphicons-halflings-regular.eot">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>

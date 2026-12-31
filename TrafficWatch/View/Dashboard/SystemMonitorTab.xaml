@@ -4,7 +4,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
         mc:Ignorable="d" 
-        FlowDirection="RightToLeft" FontFamily="Segoe UI, Tahoma" d:DesignHeight="350" d:DesignWidth="600">
+        FlowDirection="RightToLeft" FontFamily="/H.UI;component/Fonts/#Vazirmatn, Segoe UI, Tahoma" d:DesignHeight="350" d:DesignWidth="600">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>

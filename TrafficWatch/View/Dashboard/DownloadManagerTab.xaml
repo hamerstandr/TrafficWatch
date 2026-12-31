@@ -5,7 +5,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
         xmlns:local="clr-namespace:TrafficWatch.View.Dashboard"
         mc:Ignorable="d" 
-        FlowDirection="RightToLeft" FontFamily="Segoe UI, Tahoma" d:DesignHeight="400" d:DesignWidth="600">
+        FlowDirection="RightToLeft" FontFamily="/H.UI;component/Fonts/#Vazirmatn, Segoe UI, Tahoma" d:DesignHeight="400" d:DesignWidth="600">
     <Grid Margin="10">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
